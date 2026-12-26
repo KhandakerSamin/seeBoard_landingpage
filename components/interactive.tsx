@@ -221,8 +221,11 @@ export function LearnYourWay() {
             return (
               <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
                 <circle cx={pts[0]} cy={pts[1]} r={active ? 15 : 10} fill={active ? "#ffc145" : "var(--surface)"} stroke="var(--accent)" strokeWidth="3" style={{ transition: "all .4s" }} />
-                <text x={pts[0] - 24} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400}>{l}</text>
-                {l !== "Beginner" && <text x={pts[0] - 24} y={pts[1] + 25} textAnchor="end" fill="#c98a12" fontSize="12">Pro</text>}
+                <text x={pts[0] - 26} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400} stroke="var(--surface)" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">{l}</text>
+                {l !== "Beginner" && (<>
+                  <rect x={pts[0] + 20} y={pts[1] - 11} width="38" height="20" rx="10" fill="#ffc145" />
+                  <text x={pts[0] + 39} y={pts[1] + 3.5} textAnchor="middle" fill="#14213d" fontSize="11.5" fontWeight="700">Pro</text>
+                </>)}
               </g>
             );
           })}
