@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { AskAnyWay, FinalCurve, LearnYourWay, WakeServer } from "@/components/interactive";
 import { Pricing } from "@/components/pricing";
+import { Reveal } from "@/components/reveal";
 import { Faq } from "@/components/faq";
 
 function TryButton({ className = "", children = "Try SeeBoard" }: { className?: string; children?: React.ReactNode }) {
@@ -155,9 +156,9 @@ export default function Home() {
         >
           <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {PROBLEMS.map((p, i) => (
+              <Reveal key={p.title} delay={i * 0.12} y={44} className={i % 2 === 1 ? "xl:mt-24" : ""}>
               <article
-                key={p.title}
-                className={`problem-card board-dots relative flex overflow-hidden rounded-3xl border hairline bg-surface p-6 ${i % 2 === 1 ? "flex-col-reverse xl:mt-24" : "flex-col"}`}
+                className={`problem-card board-dots relative flex overflow-hidden rounded-3xl border hairline bg-surface p-6 ${i % 2 === 1 ? "flex-col-reverse" : "flex-col"}`}
               >
                 <span
                   aria-hidden="true"
@@ -172,6 +173,7 @@ export default function Home() {
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
 
@@ -185,19 +187,19 @@ export default function Home() {
           title="Ask the way you think"
           intro="Many students know which part confuses them, but cannot phrase it in words. So SeeBoard accepts the question in whatever form it comes."
         >
-          <AskAnyWay />
+          <Reveal y={48}><AskAnyWay /></Reveal>
         </Section>
 
         {/* ------------------------------------------------ Learn your way */}
         <Section eyebrow="Learn your way" title="Your material. Your level. Your language.">
-          <LearnYourWay />
+          <Reveal y={48}><LearnYourWay /></Reveal>
         </Section>
 
         {/* ------------------------------------------------ Pricing */}
         <div className="relative">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)" }} />
           <Section id="pricing" eyebrow="Pricing" title="Free to start. Pro when you're ready." center>
-            <Pricing />
+            <Reveal y={48}><Pricing /></Reveal>
           </Section>
         </div>
 
