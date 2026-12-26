@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- SEEBoard: a curve and its tangent, the idea at the heart of calculus, on a blue board tile -->
+  <rect width="64" height="64" rx="15" fill="#2160D6"/>
+  <path d="M15 18Q29.5 62 44 18" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M25.84 48.36L45.16 24.11" stroke="#FFC145" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="35.5" cy="36.23" r="4.4" fill="#FFC145" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

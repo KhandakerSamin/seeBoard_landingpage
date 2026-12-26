@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-board: var(--board);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-cta: #2160d6;
+  --color-gold: #ffc145;
+  --color-iris: #7b8cff;
+  --color-coral: #ff7a5c;
+  --color-mint: #5fe3b5;
+  --color-accent: var(--accent);
+  --font-sans: var(--font-instrument-sans), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), var(--font-noto-bengali), Georgia, serif;
+  --ease-board: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Dark chalkboard (default before the theme script runs). */
+:root {
+  --board: #050c17;
+  --surface: #0a1626;
+  --ink: #eaf1ff;
+  --muted: #9db0cc;
+  --hairline: rgba(234, 241, 255, 0.12);
+  --dot: rgba(234, 241, 255, 0.09);
+  --accent: #2f6bff;
+  color-scheme: dark;
+}
+
+/* Light whiteboard. */
+:root[data-theme="light"] {
+  --board: #f3f7ff;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --muted: #52617d;
+  --hairline: rgba(20, 33, 61, 0.12);
+  --dot: rgba(20, 33, 61, 0.1);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+body {
+  background: var(--color-board);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(123, 140, 255, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-iris);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The dotted whiteboard texture, same 28px grid as the product. */
+.board-dots {
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* A stroke that draws itself. Used only where something is literally drawn. */
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: var(--dash, 1200);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.drawn {
+  stroke-dasharray: var(--dash, 1200);
+  animation: draw-stroke var(--draw-time, 1.6s) var(--ease-board) both;
+  animation-delay: var(--draw-delay, 0s);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: fade-in 0.7s var(--ease-board) both;
+  animation-delay: var(--fade-delay, 0s);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 92, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(255, 122, 92, 0);
+  }
+}
+.hotspot-pulse {
+  animation: pulse-ring 1.8s var(--ease-board) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .drawn,
+  .fade-in,
+  .hotspot-pulse {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Mobile menu whiteboard sheet rising from the bottom dock. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.sheet-up {
+  animation: sheet-up 0.35s var(--ease-board) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Footer "Open Board": the curve draws the SeeBoard wordmark once. */
+.wordmark {
+  fill: transparent;
+  stroke: rgba(237, 237, 239, 0.85);
+  stroke-width: 1.6;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+}
+.wordmark-in {
+  animation: wordmark-draw 2.4s var(--ease-board) forwards;
+}
+@keyframes wordmark-draw {
+  0% {
+    stroke-dashoffset: 1400;
+    fill: transparent;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    fill: transparent;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill: #ededef;
+    stroke: rgba(237, 237, 239, 0);
+  }
+}
+.wordmark-curve {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+.wordmark-curve-in {
+  animation: wordmark-curve-draw 1.6s var(--ease-board) 0.9s forwards;
+}
+@keyframes wordmark-curve-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.wordmark-point {
+  opacity: 0;
+}
+.wordmark-point-in {
+  animation: fade-in 0.4s var(--ease-board) 2.4s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .wordmark-in {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: #ededef;
+    stroke: none;
+  }
+  .wordmark-curve,
+  .wordmark-curve-in {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .wordmark-point,
+  .wordmark-point-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Hero background doodles: slow self-drawing, gentle drift. */
+.doodle-draw {
+  stroke-dasharray: 1600;
+  animation: doodle-draw 14s ease-in-out infinite alternate;
+}
+@keyframes doodle-draw {
+  from {
+    stroke-dashoffset: 1600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.doodle-drift {
+  animation: doodle-drift 16s ease-in-out infinite alternate;
+}
+.doodle-drift-slow {
+  animation: doodle-drift 22s ease-in-out infinite alternate-reverse;
+}
+@keyframes doodle-drift {
+  from {
+    translate: -12px 0;
+  }
+  to {
+    translate: 16px -8px;
+  }
+}
+.doodles-paused .doodle-draw,
+.doodles-paused .doodle-drift,
+.doodles-paused .doodle-drift-slow {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .doodle-draw,
+  .doodle-drift,
+  .doodle-drift-slow {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Main action button: clean shine sweep + sliding arrow on hover. */
+.cta-try {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s cubic-bezier(.2,.8,.2,1), filter .35s;
+  box-shadow: 0 8px 24px color-mix(in srgb, #2160d6 35%, transparent);
+}
+.cta-try::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.cta-try:hover { transform: translateY(-2px); box-shadow: 0 14px 32px color-mix(in srgb, #2160d6 45%, transparent); }
+.cta-try:hover::after { transform: translateX(120%); }
+.cta-try:active { transform: translateY(0) scale(.98); }
+.cta-try .cta-arrow { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.cta-try:hover .cta-arrow { transform: translateX(4px); }
+
+/* Theme switch: icon rolls in, button lifts. */
+.theme-switch { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background-color .35s; }
+.theme-switch:hover { transform: translateY(-2px) rotate(-6deg); }
+.theme-switch:active { transform: scale(.94); }
+.theme-icon { animation: theme-roll .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes theme-roll {
+  from { transform: rotate(-90deg) scale(.6); opacity: 0; }
+  to { transform: rotate(0) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-try, .cta-try::after, .cta-try .cta-arrow, .theme-switch, .theme-icon { transition: none; animation: none; }
+}
+
+/* Hero form: pill-shaped focus ring, no rectangular input outline. */
+.hero-form:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.hero-form input:focus,
+.hero-form input:focus-visible {
+  outline: none;
+}
