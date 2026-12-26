@@ -259,6 +259,7 @@ export function Footer() {
             </a>
           </nav>
         </div>
+        <p className="pb-6 text-center text-xs text-muted">© SeeBoard 2026–2027 · All rights reserved</p>
       </div>
     </footer>
   );

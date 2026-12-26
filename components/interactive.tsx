@@ -476,47 +476,62 @@ function AskPanel({ id }: { id: string }) {
   );
 }
 
+
 export function AskAnyWay() {
   const [tab, setTab] = useState<(typeof ASK_TABS)[number]["id"]>("type");
   const [touched, setTouched] = useState(false);
   const reduced = useReducedMotion();
-  const active = ASK_TABS.find((t) => t.id === tab)!;
   useEffect(() => {
     if (touched || reduced) return;
     const t = setInterval(() => {
       setTab((cur) => ASK_TABS[(ASK_TABS.findIndex((x) => x.id === cur) + 1) % ASK_TABS.length].id);
-    }, 2600);
+    }, 2800);
     return () => clearInterval(t);
   }, [touched, reduced]);
+  const icons: Record<string, string> = { type: "⌨", voice: "🎙", sketch: "✎", photo: "📷", pdf: "▤" };
   return (
-    <div>
-      <div role="tablist" aria-label="Ways to ask" className="flex flex-wrap gap-2">
-        {ASK_TABS.map((t) => (
+    <div className="flex flex-col gap-3 md:h-[420px] md:flex-row" role="tablist" aria-label="Ways to ask">
+      {ASK_TABS.map((t) => {
+        const active = tab === t.id;
+        return (
           <button
             key={t.id}
             role="tab"
-            aria-selected={tab === t.id}
+            aria-selected={active}
             onClick={() => { setTab(t.id); setTouched(true); }}
-            className={`min-h-11 rounded-full border px-5 text-[15px] font-medium transition-colors ${
-              tab === t.id ? "border-ink bg-ink text-board" : "hairline text-muted hover:text-ink"
-            }`}
+            className="group relative overflow-hidden rounded-[28px] border text-left transition-all duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
+            style={{
+              flexGrow: active ? 3.2 : 1,
+              flexBasis: 0,
+              minHeight: active ? 240 : 76,
+              borderColor: active ? "var(--accent)" : "var(--hairline)",
+              background: active
+                ? "linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 65%)"
+                : "var(--surface)",
+            }}
           >
-            {t.label}
+            <span className="absolute left-5 top-5 text-2xl" aria-hidden="true">{icons[t.id]}</span>
+            <span
+              className="absolute bottom-5 left-5 font-semibold transition-all duration-500 md:[writing-mode:vertical-rl] md:rotate-180"
+              style={{ opacity: active ? 0 : 1 }}
+            >
+              {t.label}
+            </span>
+            {active && (
+              <span className="fade-in absolute inset-x-5 bottom-5 md:inset-x-7 md:bottom-7">
+                <span className="block text-xl font-semibold">{t.label}</span>
+                <span className="mt-2 block max-w-sm font-serif text-lg italic leading-relaxed text-ink/90">{t.caption}</span>
+              </span>
+            )}
           </button>
-        ))}
-      </div>
-      <div className="board-dots mt-6 overflow-hidden rounded-2xl border hairline bg-surface px-2 pt-2">
-        <AskPanel id={tab} />
-        <p className="px-4 pb-5 text-center font-serif text-lg italic text-ink/90" aria-live="polite">
-          {active.caption}
-        </p>
-      </div>
+        );
+      })}
     </div>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* Learn your way: level + language toggle on a sample lesson.        */
+/* Learn your way: tall diagram, levels + language integrated.       */
 /* ------------------------------------------------------------------ */
 
 const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
@@ -553,69 +568,70 @@ export function LearnYourWay() {
       i = (i + 1) % seq.length;
       setLevel(seq[i][0]);
       setLang(seq[i][1]);
-    }, 2800);
+    }, 3000);
     return () => clearInterval(t);
   }, [touched, reduced]);
+  const levelIndex = LEVELS.indexOf(level);
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-2">
-      <div>
-        <h3 className="text-xl font-semibold">Your notes, taught back to you</h3>
+    <div className="grid items-start gap-10 lg:grid-cols-2">
+      <div className="lg:pt-10">
+        <h3 className="text-2xl font-semibold">Your notes, taught back to you</h3>
         <p className="mt-3 leading-relaxed text-muted">
           Open your own document in SeeBoard, mark what is unclear on the page, and the tutor
-          explains it right there — or teaches the whole document section by section. Your lessons
-          are saved to your account and follow you to any device.
+          explains it right there — or teaches the whole document section by section.
         </p>
-        <h3 className="mt-8 text-xl font-semibold">At your level, in your language</h3>
+        <h3 className="mt-10 text-2xl font-semibold">One lesson, three depths</h3>
         <p className="mt-3 leading-relaxed text-muted">
-          Choose Beginner, Intermediate or Advanced on Pro, and learn in English or Bangla. Try it
-          on this sample lesson:
+          The same topic, drawn at Beginner, Intermediate or Advanced level on Pro — and explained
+          in your language. English and Bangla today, with more languages on the way: six in total
+          are planned.
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Lesson level">
-          {LEVELS.map((l) => (
-            <button
-              key={l}
-              type="button"
-              aria-pressed={level === l}
-              onClick={() => { setLevel(l); setTouched(true); }}
-              className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
-                level === l ? "border-iris text-iris" : "hairline text-muted hover:text-ink"
-              }`}
-            >
+        <div className="mt-6 flex flex-wrap gap-2" aria-label="Languages">
+          {["English", "বাংলা", "+ 4 more coming"].map((l, i) => (
+            <span key={l} className="rounded-full px-4 py-2 text-sm font-medium" style={{ border: `1.5px solid ${i < 2 ? "var(--accent)" : "var(--hairline)"}`, color: i < 2 ? "var(--ink)" : "var(--muted)" }}>
               {l}
-              {l !== "Beginner" && <span className="ml-1.5 text-xs text-gold">Pro</span>}
-            </button>
+            </span>
           ))}
-          <span className="mx-1 hidden h-6 w-px bg-[var(--hairline)] sm:block" aria-hidden="true" />
+        </div>
+      </div>
+
+      {/* Tall diagram with controls integrated */}
+      <div
+        className="relative overflow-hidden rounded-[32px] border hairline p-6 sm:p-8"
+        style={{ background: "linear-gradient(170deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 55%, color-mix(in srgb, #ffc145 10%, var(--surface)))" }}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex overflow-hidden rounded-full border hairline" role="group" aria-label="Teaching language">
-            {(["en", "bn"] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                aria-pressed={lang === l}
+            {([["en", "English"], ["bn", "বাংলা"]] as const).map(([l, label]) => (
+              <button key={l} type="button" aria-pressed={lang === l}
                 onClick={() => { setLang(l); setTouched(true); }}
-                className={`min-h-11 px-4 text-sm font-medium transition-colors ${
-                  lang === l ? "bg-ink text-board" : "text-muted hover:text-ink"
-                }`}
-              >
-                {l === "en" ? "English" : "বাংলা"}
+                className={`min-h-11 px-4 text-sm font-medium transition-colors ${lang === l ? "bg-ink text-board" : "text-muted hover:text-ink"}`}>
+                {label}
               </button>
             ))}
           </div>
+          <span className="font-serif italic text-muted">one curve, three depths</span>
         </div>
-      </div>
-      <div className="board-dots overflow-hidden rounded-2xl border hairline bg-surface">
-        <svg viewBox="0 0 520 220" className="block h-auto w-full" role="img" aria-label="A curve with its tangent, from the sample lesson">
-          <path d="M70 190 H470 M70 190 V30" fill="none" stroke="var(--hairline)" strokeWidth="1.5" />
-          <path d="M90 45 Q260 330 440 45" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" />
-          <path d="M235 185 L395 75" fill="none" stroke="#FFC145" strokeWidth="3.5" strokeLinecap="round" />
-          <circle cx="322" cy="125" r="7" fill="#FFC145" stroke="var(--board)" strokeWidth="2.5" />
+
+        <svg viewBox="0 0 460 520" className="mx-auto mt-2 block h-auto w-full max-w-md" role="img" aria-label="A tall curve climbing through Beginner, Intermediate and Advanced">
+          <path d="M70 470 H420 M70 470 V40" fill="none" stroke="var(--hairline)" strokeWidth="2" />
+          <path d="M80 450 C180 440 210 330 260 250 C310 170 350 110 415 60" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
+          {LEVELS.map((l, i) => {
+            const pts = [[150, 428], [262, 248], [392, 82]][i];
+            const active = level === l;
+            return (
+              <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
+                <circle cx={pts[0]} cy={pts[1]} r={active ? 15 : 10} fill={active ? "#ffc145" : "var(--surface)"} stroke="var(--accent)" strokeWidth="3" style={{ transition: "all .4s" }} />
+                <text x={pts[0] - 18} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400}>{l}</text>
+                {l !== "Beginner" && <text x={pts[0] - 18} y={pts[1] + 24} textAnchor="end" fill="#c98a12" fontSize="12">Pro</text>}
+              </g>
+            );
+          })}
+          <path d={`M${[150,262,392][levelIndex] - 70} ${[428,248,82][levelIndex] + 46} L${[150,262,392][levelIndex] + 76} ${[428,248,82][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
         </svg>
-        <p
-          key={`${level}-${lang}`}
-          lang={lang === "bn" ? "bn" : "en"}
-          className="fade-in min-h-24 px-6 pb-6 text-center font-serif text-lg italic leading-relaxed text-ink/95"
-          aria-live="polite"
-        >
+
+        <p key={`${level}-${lang}`} lang={lang === "bn" ? "bn" : "en"}
+          className="fade-in mx-auto min-h-24 max-w-md text-center font-serif text-lg italic leading-relaxed text-ink/95" aria-live="polite">
           {SAMPLE[level][lang]}
         </p>
       </div>
@@ -623,7 +639,7 @@ export function LearnYourWay() {
   );
 }
 
-/* ------------------------------------------------------------------ */
+
 /* Lesson gallery.                                                    */
 /* ------------------------------------------------------------------ */
 

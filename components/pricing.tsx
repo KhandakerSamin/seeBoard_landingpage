@@ -53,11 +53,12 @@ export function Pricing() {
             <article
               key={p.id}
               onClick={() => setPicked(p.id)}
-              className={`board-dots cursor-pointer rounded-3xl border bg-surface p-7 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1 ${
-                active ? "shadow-[0_24px_56px_rgba(0,0,0,.18)]" : "hairline opacity-80 hover:opacity-100"
+              className={`board-dots relative cursor-pointer overflow-hidden rounded-[32px] border bg-surface p-7 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 ${
+                active ? "shadow-[0_28px_64px_rgba(0,0,0,.22)] md:scale-[1.02]" : "hairline opacity-85 hover:opacity-100"
               }`}
-              style={active ? { borderColor: p.accent } : undefined}
+              style={active ? { borderColor: p.accent, background: `linear-gradient(165deg, color-mix(in srgb, ${p.accent} 14%, var(--surface)), var(--surface) 60%)` } : undefined}
             >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5" style={{ background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)` }} />
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                 <h3 className="flex flex-wrap items-center gap-3 text-xl font-semibold" style={{ color: p.accent }}>
                   {p.name}

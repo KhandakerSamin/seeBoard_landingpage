@@ -3,7 +3,7 @@ import { TRY_URL } from "@/lib/config";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { AskAnyWay, FinalCurve, LearnYourWay, Proof, WakeServer } from "@/components/interactive";
+import { AskAnyWay, FinalCurve, LearnYourWay, WakeServer } from "@/components/interactive";
 import { Pricing } from "@/components/pricing";
 import { Faq } from "@/components/faq";
 
@@ -27,6 +27,7 @@ function Section({
   title,
   intro,
   center = false,
+  right = false,
   children,
 }: {
   id?: string;
@@ -34,15 +35,16 @@ function Section({
   title: string;
   intro?: string;
   center?: boolean;
+  right?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section id={id} className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:py-20">
-      <p className={`text-xs font-semibold uppercase tracking-[0.18em] text-accent ${center ? "text-center" : ""}`}>{eyebrow}</p>
-      <h2 className={`mt-3 max-w-2xl text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold leading-tight tracking-tight ${center ? "mx-auto text-center" : ""}`}>
+      <p className={`text-xs font-semibold uppercase tracking-[0.18em] text-accent ${center ? "text-center" : right ? "text-right" : ""}`}>{eyebrow}</p>
+      <h2 className={`mt-3 max-w-2xl text-[clamp(1.7rem,4.5vw,2.5rem)] font-semibold leading-tight tracking-tight ${center ? "mx-auto text-center" : right ? "ml-auto text-right" : ""}`}>
         {title}
       </h2>
-      {intro && <p className={`mt-4 max-w-2xl text-lg leading-relaxed text-muted ${center ? "mx-auto text-center" : ""}`}>{intro}</p>}
+      {intro && <p className={`mt-4 max-w-2xl text-lg leading-relaxed text-muted ${center ? "mx-auto text-center" : right ? "ml-auto text-right" : ""}`}>{intro}</p>}
       <div className="mt-10">{children}</div>
     </section>
   );
@@ -151,15 +153,20 @@ export default function Home() {
           title="Stuck on homework at night?"
           intro="The book explains, but it doesn't move. A video moves, but it can't hear the question. And in a class of forty, not every question gets asked."
         >
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {PROBLEMS.map((p) => (
-              <article key={p.title} className="board-dots relative overflow-hidden rounded-3xl border hairline bg-surface p-6">
+          <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {PROBLEMS.map((p, i) => (
+              <article
+                key={p.title}
+                className={`board-dots relative flex overflow-hidden rounded-3xl border hairline bg-surface p-6 ${i % 2 === 1 ? "flex-col-reverse xl:mt-24" : "flex-col"}`}
+              >
                 <span className="absolute right-5 top-4 font-serif text-lg italic text-muted" aria-hidden="true">
-                  {String(PROBLEMS.indexOf(p) + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="mx-auto mt-4 max-w-[210px]">{p.art}</div>
-                <h3 className="mt-5 text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+                <div className="mx-auto w-full max-w-[210px] py-4">{p.art}</div>
+                <div>
+                  <h3 className="text-lg font-semibold">{p.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -172,6 +179,7 @@ export default function Home() {
         {/* ------------------------------------------------ Ask any way */}
         <Section
           id="ask"
+          right
           eyebrow="Ask any way"
           title="Ask the way you think"
           intro="Many students know which part confuses them, but cannot phrase it in words. So SeeBoard accepts the question in whatever form it comes."
@@ -184,15 +192,13 @@ export default function Home() {
           <LearnYourWay />
         </Section>
 
-        {/* ------------------------------------------------ Proof */}
-        <Section eyebrow="Proof" title="Small test, honest numbers" center>
-          <Proof />
-        </Section>
-
         {/* ------------------------------------------------ Pricing */}
-        <Section id="pricing" eyebrow="Pricing" title="Free to start. Pro when you're ready." center>
-          <Pricing />
-        </Section>
+        <div className="relative">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 42%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%)" }} />
+          <Section id="pricing" eyebrow="Pricing" title="Free to start. Pro when you're ready." center>
+            <Pricing />
+          </Section>
+        </div>
 
         {/* ------------------------------------------------ FAQ */}
         <Section eyebrow="FAQ" title="Questions, answered" center>
@@ -201,9 +207,9 @@ export default function Home() {
 
         {/* ------------------------------------------------ Final CTA */}
         <section id="try" className="board-dots border-t hairline">
-          <div className="mx-auto w-full max-w-6xl px-5 py-16 text-center sm:py-20">
-            <FinalCurve />
-            <h2 className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,5vw,2.8rem)] font-semibold leading-tight tracking-tight">
+          <div className="group mx-auto w-full max-w-6xl px-5 py-16 text-center sm:py-20">
+            <div className="transition-transform duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-2 group-hover:rotate-[-0.6deg]"><FinalCurve /></div>
+            <h2 className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,5vw,2.8rem)] font-semibold leading-tight tracking-tight transition-transform duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.02]">
               Books explain. Videos move. SeeBoard does both, and it listens.
             </h2>
             <TryButton className="mt-8 px-8 py-1 text-base">Try SeeBoard — it's free</TryButton>
