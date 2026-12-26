@@ -215,7 +215,7 @@ export default function Home() {
       </main>
 
       <Footer />
-      <div aria-hidden="true" className="h-28 lg:hidden" />
+      <div aria-hidden="true" className="h-10 lg:hidden" />
     </>
   );
 }

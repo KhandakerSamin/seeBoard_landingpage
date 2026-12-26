@@ -80,6 +80,20 @@ export function Navbar() {
   const { scrolled, active } = useScrollState();
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(true);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      setMenuVisible(false);
+      clearTimeout(timer);
+      timer = setTimeout(() => setMenuVisible(true), 650);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
+  }, []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -177,104 +191,71 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* ---------------- Mobile: bottom dock ---------------- */}
-      <div
-        className="fixed inset-x-3 bottom-3 z-50 lg:hidden"
-        style={{ marginBottom: "env(safe-area-inset-bottom)" }}
-      >
+      {/* ---------------- Mobile: top bar (logo + Try) ---------------- */}
+      <header className="fixed inset-x-3 top-3 z-50 lg:hidden">
         <nav
           aria-label="Main"
-          className="relative flex items-center gap-2 rounded-full border hairline bg-surface/90 py-2 pl-3 pr-2 shadow-[0_16px_48px_rgba(0,0,0,.28)] backdrop-blur-xl"
+          className="flex items-center justify-between gap-2 rounded-full border hairline bg-surface/80 py-2 pl-3 pr-2 backdrop-blur-xl"
         >
-          <a href="#top" className="flex min-h-11 flex-none items-center" aria-label="SeeBoard — back to top">
-            <Image src="/logo.svg" alt="" width={30} height={30} priority />
+          <a href="#top" className="flex min-h-11 items-center gap-2" aria-label="SeeBoard — back to top">
+            <Image src="/logo.svg" alt="" width={28} height={28} priority />
+            <LogoWordmark className="text-lg" />
           </a>
-          <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink" aria-live="polite">
-            {activeLabel}
-          </span>
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-expanded={menuOpen}
-            aria-haspopup="dialog"
-            className="flex min-h-11 flex-none items-center gap-2 rounded-full border hairline px-4 text-sm font-medium text-ink"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M2 4h12M2 8h12M2 12h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            </svg>
-            Menu
-          </button>
           <TryLink className="px-4 text-sm" />
         </nav>
-      </div>
+      </header>
 
-      {/* ---------------- Mobile menu: whiteboard bottom sheet ---------------- */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setMenuOpen(false)}
-            className="absolute inset-0 h-full w-full bg-black/50"
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            className={`board-dots absolute inset-x-0 bottom-0 rounded-t-3xl border-t hairline bg-surface px-6 pb-8 pt-4 shadow-[0_-16px_48px_rgba(0,0,0,.35)] ${
-              reduced ? "" : "sheet-up"
-            }`}
-            style={{ paddingBottom: "calc(2rem + env(safe-area-inset-bottom))" }}
-          >
-            <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-[var(--hairline)]" aria-hidden="true" />
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2.5 font-semibold">
-                <Image src="/logo.svg" alt="" width={26} height={26} />
-                <LogoWordmark className="text-lg" />
-              </span>
-              <div className="flex items-center gap-2">
-                <ThemeSwitch withLabel />
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full border hairline text-ink"
-                  aria-label="Close menu"
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <nav aria-label="Menu" className="mt-4 flex flex-col">
-              {LINKS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active === l.id ? "true" : undefined}
-                  className={`flex min-h-14 items-center justify-between border-b hairline text-lg font-medium ${
-                    active === l.id ? "text-ink" : "text-muted"
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    {active === l.id && (
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "#ff7a5c" }} aria-hidden="true" />
-                    )}
-                    {l.label}
-                  </span>
-                  <span aria-hidden="true" className="text-muted">→</span>
-                </a>
-              ))}
-            </nav>
-            <TryLink className="mt-6 w-full py-1 text-base" />
-            <p className="mt-4 text-center font-serif text-[15px] italic text-muted">
-              Ask anything. Watch it drawn and explained.
-            </p>
-          </div>
-        </div>
-      )}
+      {/* ---------------- Mobile: floating thumb menu ---------------- */}
+      <div
+        className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2.5 lg:hidden"
+        style={{
+          marginBottom: "env(safe-area-inset-bottom)",
+          opacity: menuVisible || menuOpen ? 1 : 0,
+          transform: menuVisible || menuOpen ? "none" : "translateY(16px)",
+          pointerEvents: menuVisible || menuOpen ? "auto" : "none",
+          transition: reduced ? "none" : "opacity .35s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1)",
+        }}
+      >
+        {menuOpen && (
+          <nav aria-label="Menu" className="flex flex-col items-end gap-2.5">
+            {LINKS.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setMenuOpen(false)}
+                aria-current={active === l.id ? "true" : undefined}
+                className={`fade-in flex min-h-11 items-center rounded-full px-5 text-[15px] font-medium text-ink [text-shadow:0_1px_8px_var(--board)]`}
+                style={{
+                  border: `1.5px solid ${active === l.id ? "#ff7a5c" : "color-mix(in srgb, var(--ink) 60%, transparent)"}`,
+                  "--fade-delay": `${i * 0.06}s`,
+                } as React.CSSProperties}
+              >
+                {l.label}
+              </a>
+            ))}
+            <span className="fade-in" style={{ "--fade-delay": "0.2s" } as React.CSSProperties}>
+              <ThemeSwitch withLabel />
+            </span>
+          </nav>
+        )}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          className="grid h-14 w-14 place-items-center rounded-full bg-cta text-white shadow-[0_14px_36px_rgba(33,96,214,.45)] transition-transform active:scale-95"
+        >
+          {menuOpen ? (
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          )}
+        </button>
+      </div>
     </>
   );
 }
