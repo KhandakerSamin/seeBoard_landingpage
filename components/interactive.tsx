@@ -59,14 +59,14 @@ function AskArt({ id }: { id: string }) {
       </>)}
       {id === "photo" && (<>
         <rect x="78" y="18" width="164" height="134" rx="12" {...c} stroke="var(--ink)" strokeWidth="3" />
-        <path d="M98 48 H222 M98 68 H222 M98 88 H190" stroke="var(--muted)" strokeWidth="5" strokeLinecap="round" />
+        <path d="M98 48 H222 M98 68 H222 M98 88 H190" stroke="var(--muted)" strokeWidth="7" strokeLinecap="round" />
         <ellipse cx="160" cy="118" rx="62" ry="22" {...c} stroke="#ff7a5c" strokeWidth="2.5" strokeDasharray="7 6" />
         <text x="160" y="124" fill="var(--ink)" fontSize="15" textAnchor="middle" fontStyle="italic" fontFamily="var(--font-serif)">this part?</text>
       </>)}
       {id === "pdf" && (<>
         <path d="M105 15 h78 l34 34 v106 H105 Z" {...c} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
         <path d="M183 15 v34 h34" {...c} stroke="var(--muted)" strokeWidth="2.5" />
-        <path d="M125 72 H197 M125 92 H197 M125 112 H172" stroke="var(--muted)" strokeWidth="5" strokeLinecap="round" />
+        <path d="M125 72 H197 M125 92 H197 M125 112 H172" stroke="var(--muted)" strokeWidth="7" strokeLinecap="round" />
         <path d="M122 128 q38 -14 76 0" {...c} stroke="#ffc145" strokeWidth="3.5" />
       </>)}
     </svg>
@@ -221,7 +221,7 @@ export function LearnYourWay() {
             return (
               <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
                 <circle cx={pts[0]} cy={pts[1]} r={active ? 15 : 10} fill={active ? "#ffc145" : "var(--surface)"} stroke="var(--accent)" strokeWidth="3" style={{ transition: "all .4s" }} />
-                <text x={pts[0] - 26} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400} stroke="var(--surface)" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">{l}</text>
+                <text x={pts[0] - 30} y={pts[1] - 16} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400} stroke="var(--surface)" strokeWidth="7" paintOrder="stroke" strokeLinejoin="round">{l}</text>
                 {l !== "Beginner" && (<>
                   <rect x={pts[0] + 20} y={pts[1] - 11} width="38" height="20" rx="10" fill="#ffc145" />
                   <text x={pts[0] + 39} y={pts[1] + 3.5} textAnchor="middle" fill="#14213d" fontSize="11.5" fontWeight="700">Pro</text>
