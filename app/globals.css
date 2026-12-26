@@ -325,3 +325,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .menu-pill { animation: none; }
 }
+
+/* Problem card art: always gently alive, livelier on hover. */
+.problem-art svg { animation: problem-float 5s ease-in-out infinite alternate; }
+.problem-card:hover .problem-art svg { animation-duration: 1.6s; }
+@keyframes problem-float {
+  from { transform: translateY(0) rotate(-0.6deg); }
+  to { transform: translateY(-7px) rotate(0.6deg); }
+}
+.problem-card { transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .5s; }
+.problem-card:hover { transform: translateY(-6px) rotate(-0.4deg); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .problem-art svg, .problem-card { animation: none; transition: none; }
+}

@@ -42,7 +42,7 @@ function useScrollState() {
       let current = "top";
       for (const s of SECTIONS) {
         const el = document.getElementById(s.id);
-        if (el && el.offsetTop <= probe) current = s.id;
+        if (el && el.getBoundingClientRect().top + y <= probe) current = s.id;
       }
       setActive(current);
     };

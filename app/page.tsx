@@ -157,23 +157,24 @@ export default function Home() {
             {PROBLEMS.map((p, i) => (
               <article
                 key={p.title}
-                className={`board-dots relative flex overflow-hidden rounded-3xl border hairline bg-surface p-6 ${i % 2 === 1 ? "flex-col-reverse xl:mt-24" : "flex-col"}`}
+                className={`problem-card board-dots relative flex overflow-hidden rounded-3xl border hairline bg-surface p-6 ${i % 2 === 1 ? "flex-col-reverse xl:mt-24" : "flex-col"}`}
               >
-                <span className="absolute right-5 top-4 font-serif text-lg italic text-muted" aria-hidden="true">
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute select-none font-serif italic leading-none ${i % 2 === 1 ? "-bottom-6 -left-2" : "-right-2 -top-6"}`}
+                  style={{ fontSize: "9rem", color: "color-mix(in srgb, var(--ink) 9%, transparent)" }}
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="mx-auto w-full max-w-[210px] py-4">{p.art}</div>
-                <div>
+                <div className="problem-art relative mx-auto w-full max-w-[210px] py-4">{p.art}</div>
+                <div className="relative">
                   <h3 className="text-lg font-semibold">{p.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
                 </div>
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink/90">
-            SeeBoard brings the teacher's board back: it draws the answer, talks you through it,
-            and listens when you point at the part you don't understand.
-          </p>
+
         </Section>
 
         {/* ------------------------------------------------ Ask any way */}

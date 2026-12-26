@@ -30,6 +30,49 @@ const ASK_TABS = [
 ] as const;
 
 
+const ASK_ICONS: Record<string, React.ReactNode> = {
+  type: (<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="2" y="6" width="20" height="12" rx="2.5" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6" /></svg>),
+  voice: (<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>),
+  sketch: (<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1Z" /><path d="M14.5 6.5l3 3" /></svg>),
+  photo: (<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5" /><circle cx="12" cy="13.5" r="3.5" /><path d="M8.5 7l1.2-2.5h4.6L15.5 7" /></svg>),
+  pdf: (<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 3h8l4 4v14H6Z" /><path d="M14 3v4h4M9 12h6M9 16h6" /></svg>),
+};
+
+function AskArt({ id }: { id: string }) {
+  const c = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg viewBox="0 0 320 170" className="block h-auto w-full" aria-hidden="true">
+      {id === "type" && (<>
+        <rect x="30" y="58" width="260" height="52" rx="26" {...c} stroke="var(--ink)" strokeOpacity=".5" strokeWidth="2.5" />
+        <text x="54" y="91" fill="var(--ink)" fontSize="17">What is a derivative?</text>
+        <circle cx="262" cy="84" r="17" fill="#2160D6" /><path d="M255 84h13M262 77l7 7-7 7" {...c} stroke="#fff" strokeWidth="2.5" />
+      </>)}
+      {id === "voice" && [30, 58, 92, 118, 92, 58, 76, 104, 64, 38].map((h, i) => (
+        <rect key={i} x={52 + i * 23} y={85 - h / 2} width="11" height={h} rx="5.5" fill={i % 3 === 0 ? "var(--accent)" : "var(--muted)"} className="fade-in" style={{ "--fade-delay": `${i * 0.07}s` } as React.CSSProperties} />
+      ))}
+      {id === "sketch" && (<>
+        <path d="M40 140 H290 M40 140 V25" {...c} stroke="var(--muted)" strokeWidth="2" />
+        <path d="M55 35 Q160 205 275 35" {...c} stroke="var(--ink)" strokeWidth="3.5" />
+        <path d="M150 138 L255 62" {...c} stroke="#ffc145" strokeWidth="3.5" />
+        <circle cx="212" cy="92" r="7" fill="#ffc145" />
+        <ellipse cx="212" cy="92" rx="52" ry="36" {...c} stroke="#ff7a5c" strokeWidth="2.5" strokeDasharray="7 6" />
+      </>)}
+      {id === "photo" && (<>
+        <rect x="78" y="18" width="164" height="134" rx="12" {...c} stroke="var(--ink)" strokeWidth="3" />
+        <path d="M98 48 H222 M98 68 H222 M98 88 H190" stroke="var(--muted)" strokeWidth="5" strokeLinecap="round" />
+        <ellipse cx="160" cy="118" rx="62" ry="22" {...c} stroke="#ff7a5c" strokeWidth="2.5" strokeDasharray="7 6" />
+        <text x="160" y="124" fill="var(--ink)" fontSize="15" textAnchor="middle" fontStyle="italic" fontFamily="var(--font-serif)">this part?</text>
+      </>)}
+      {id === "pdf" && (<>
+        <path d="M105 15 h78 l34 34 v106 H105 Z" {...c} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M183 15 v34 h34" {...c} stroke="var(--muted)" strokeWidth="2.5" />
+        <path d="M125 72 H197 M125 92 H197 M125 112 H172" stroke="var(--muted)" strokeWidth="5" strokeLinecap="round" />
+        <path d="M122 128 q38 -14 76 0" {...c} stroke="#ffc145" strokeWidth="3.5" />
+      </>)}
+    </svg>
+  );
+}
+
 export function AskAnyWay() {
   const [tab, setTab] = useState<(typeof ASK_TABS)[number]["id"]>("type");
   const [touched, setTouched] = useState(false);
@@ -38,12 +81,11 @@ export function AskAnyWay() {
     if (touched || reduced) return;
     const t = setInterval(() => {
       setTab((cur) => ASK_TABS[(ASK_TABS.findIndex((x) => x.id === cur) + 1) % ASK_TABS.length].id);
-    }, 2800);
+    }, 3000);
     return () => clearInterval(t);
   }, [touched, reduced]);
-  const icons: Record<string, string> = { type: "⌨", voice: "🎙", sketch: "✎", photo: "📷", pdf: "▤" };
   return (
-    <div className="flex flex-col gap-3 md:h-[420px] md:flex-row" role="tablist" aria-label="Ways to ask">
+    <div className="flex flex-col gap-3 md:h-[460px] md:flex-row" role="tablist" aria-label="Ways to ask">
       {ASK_TABS.map((t) => {
         const active = tab === t.id;
         return (
@@ -52,28 +94,32 @@ export function AskAnyWay() {
             role="tab"
             aria-selected={active}
             onClick={() => { setTab(t.id); setTouched(true); }}
-            className="group relative overflow-hidden rounded-[28px] border text-left transition-all duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
+            className="relative overflow-hidden rounded-[28px] border text-left transition-all duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
             style={{
-              flexGrow: active ? 3.2 : 1,
+              flexGrow: active ? 3.4 : 1,
               flexBasis: 0,
-              minHeight: active ? 240 : 76,
+              minHeight: active ? 300 : 84,
               borderColor: active ? "var(--accent)" : "var(--hairline)",
               background: active
-                ? "linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 65%)"
+                ? "linear-gradient(155deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), var(--surface) 55%, color-mix(in srgb, #ffc145 12%, var(--surface)))"
                 : "var(--surface)",
             }}
           >
-            <span className="absolute left-5 top-5 text-2xl" aria-hidden="true">{icons[t.id]}</span>
-            <span
-              className="absolute bottom-5 left-5 font-semibold transition-all duration-500 md:[writing-mode:vertical-rl] md:rotate-180"
-              style={{ opacity: active ? 0 : 1 }}
-            >
-              {t.label}
+            <span className="absolute left-5 top-5" style={{ color: active ? "var(--accent)" : "var(--muted)" }} aria-hidden="true">
+              {ASK_ICONS[t.id]}
             </span>
+            {!active && (
+              <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-tight text-ink/85 md:bottom-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:[writing-mode:vertical-rl] md:rotate-180">
+                {t.label}
+              </span>
+            )}
             {active && (
-              <span className="fade-in absolute inset-x-5 bottom-5 md:inset-x-7 md:bottom-7">
+              <span className="fade-in absolute inset-0 flex flex-col px-6 pb-6 pt-16 md:px-8 md:pb-8">
+                <span className="mx-auto flex w-full max-w-md flex-1 items-center">
+                  <AskArt id={t.id} />
+                </span>
                 <span className="block text-xl font-semibold">{t.label}</span>
-                <span className="mt-2 block max-w-sm font-serif text-lg italic leading-relaxed text-ink/90">{t.caption}</span>
+                <span className="mt-1.5 block max-w-md font-serif text-lg italic leading-relaxed text-ink/90">{t.caption}</span>
               </span>
             )}
           </button>
@@ -166,21 +212,21 @@ export function LearnYourWay() {
           <span className="font-serif italic text-muted">one curve, three depths</span>
         </div>
 
-        <svg viewBox="0 0 460 520" className="mx-auto mt-2 block h-auto w-full max-w-md" role="img" aria-label="A tall curve climbing through Beginner, Intermediate and Advanced">
+        <svg viewBox="0 0 500 520" className="mx-auto mt-2 block h-auto w-full max-w-md" role="img" aria-label="A tall curve climbing through Beginner, Intermediate and Advanced">
           <path d="M70 470 H420 M70 470 V40" fill="none" stroke="var(--hairline)" strokeWidth="2" />
           <path d="M80 450 C180 440 210 330 260 250 C310 170 350 110 415 60" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
           {LEVELS.map((l, i) => {
-            const pts = [[150, 428], [262, 248], [392, 82]][i];
+            const pts = [[170, 428], [285, 248], [410, 82]][i];
             const active = level === l;
             return (
               <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
                 <circle cx={pts[0]} cy={pts[1]} r={active ? 15 : 10} fill={active ? "#ffc145" : "var(--surface)"} stroke="var(--accent)" strokeWidth="3" style={{ transition: "all .4s" }} />
-                <text x={pts[0] - 18} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400}>{l}</text>
-                {l !== "Beginner" && <text x={pts[0] - 18} y={pts[1] + 24} textAnchor="end" fill="#c98a12" fontSize="12">Pro</text>}
+                <text x={pts[0] - 24} y={pts[1] + 5} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400}>{l}</text>
+                {l !== "Beginner" && <text x={pts[0] - 24} y={pts[1] + 25} textAnchor="end" fill="#c98a12" fontSize="12">Pro</text>}
               </g>
             );
           })}
-          <path d={`M${[150,262,392][levelIndex] - 70} ${[428,248,82][levelIndex] + 46} L${[150,262,392][levelIndex] + 76} ${[428,248,82][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
+          <path d={`M${[170,285,410][levelIndex] - 70} ${[428,248,82][levelIndex] + 46} L${[170,285,410][levelIndex] + 76} ${[428,248,82][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
         </svg>
 
         <p key={`${level}-${lang}`} lang={lang === "bn" ? "bn" : "en"}
