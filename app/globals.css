@@ -283,7 +283,7 @@ body {
 
 /* Theme switch: icon rolls in, button lifts. */
 .theme-switch { transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, background-color .35s; }
-.theme-switch:hover { transform: translateY(-2px) rotate(-6deg); }
+.theme-switch:hover { transform: translateY(-2px); }
 .theme-switch:active { transform: scale(.94); }
 .theme-icon { animation: theme-roll .5s cubic-bezier(.2,.8,.2,1); }
 @keyframes theme-roll {
@@ -302,4 +302,26 @@ body {
 .hero-form input:focus,
 .hero-form input:focus-visible {
   outline: none;
+}
+
+/* Mobile menu pills: glassy blur + a quiet orbiting border light. */
+@property --orbit-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.menu-pill {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(color-mix(in srgb, var(--surface) 72%, transparent), color-mix(in srgb, var(--surface) 72%, transparent)) padding-box,
+    conic-gradient(from var(--orbit-angle), color-mix(in srgb, var(--ink) 35%, transparent) 0deg, var(--accent) 60deg, color-mix(in srgb, var(--ink) 35%, transparent) 140deg, color-mix(in srgb, var(--ink) 35%, transparent) 360deg) border-box;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: orbit-spin 5s linear infinite;
+}
+@keyframes orbit-spin {
+  to { --orbit-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pill { animation: none; }
 }

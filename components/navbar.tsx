@@ -205,6 +205,15 @@ export function Navbar() {
         </nav>
       </header>
 
+      {menuOpen && (
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setMenuOpen(false)}
+          className="fixed inset-0 z-40 cursor-default bg-[color-mix(in_srgb,var(--board)_35%,transparent)] backdrop-blur-[6px] lg:hidden"
+        />
+      )}
+
       {/* ---------------- Mobile: floating thumb menu ---------------- */}
       <div
         className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2.5 lg:hidden"
@@ -224,11 +233,8 @@ export function Navbar() {
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
                 aria-current={active === l.id ? "true" : undefined}
-                className={`fade-in flex min-h-11 items-center rounded-full px-5 text-[15px] font-medium text-ink [text-shadow:0_1px_8px_var(--board)]`}
-                style={{
-                  border: `1.5px solid ${active === l.id ? "#ff7a5c" : "color-mix(in srgb, var(--ink) 60%, transparent)"}`,
-                  "--fade-delay": `${i * 0.06}s`,
-                } as React.CSSProperties}
+                className="menu-pill fade-in flex min-h-11 items-center rounded-full px-5 text-[15px] font-medium text-ink"
+                style={{ "--fade-delay": `${i * 0.06}s`, animationDelay: `${i * 0.35}s` } as React.CSSProperties}
               >
                 {l.label}
               </a>
