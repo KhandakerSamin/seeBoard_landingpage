@@ -47,7 +47,7 @@ export function Pricing() {
             <article
               key={p.id}
               onClick={() => setPicked(p.id)}
-              className={`${highlight ? "pro-float text-ink dark:text-white" : "lg:mt-12"} relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border p-8 pt-24 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 min-h-[600px] lg:min-h-[640px] ${active ? "shadow-[0_28px_64px_rgba(0,0,0,.25)]" : "hairline"}`}
+              className={`${highlight ? "pro-float text-ink dark:text-white" : "lg:mt-8"} relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border p-7 pt-20 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 min-h-[520px] lg:min-h-[540px] ${active ? "shadow-[0_28px_64px_rgba(0,0,0,.25)]" : "hairline"}`}
               style={{
                 borderColor: active ? p.accent : undefined,
                 background: highlight
@@ -60,7 +60,7 @@ export function Pricing() {
               <p className="absolute left-8 top-6 text-[22px] font-bold uppercase tracking-[0.18em] text-[#FFC145]">{p.name}</p>
               <p className={`text-xs font-semibold tracking-[0.22em] ${highlight ? "text-blue-700 dark:text-sky-200" : "text-muted"}`}>{p.tag}</p>
               <p className="mt-5 flex flex-wrap items-baseline gap-3">
-                <span className="text-6xl font-semibold tracking-tight">{p.price}</span>
+                <span className="text-5xl font-semibold tracking-tight">{p.price}</span>
                 <span className={`text-sm tracking-widest ${highlight ? "text-ink/60 dark:text-white/70" : "text-muted"}`}>{p.per}</span>
                 {p.id !== "free" && <span className="rounded-full border border-gold/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Coming soon</span>}
               </p>
@@ -85,13 +85,13 @@ export function Pricing() {
       {/* Organization card */}
       <article
         onClick={() => setPicked("org")}
-        className={`relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border bg-surface p-8 pt-24 min-h-[600px] lg:min-h-[640px] transition-all duration-500 hover:-translate-y-1 ${picked === "org" ? "shadow-[0_28px_64px_rgba(0,0,0,.22)]" : "hairline"}`}
+        className={`relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border bg-surface p-7 pt-20 min-h-[520px] lg:min-h-[540px] transition-all duration-500 hover:-translate-y-1 ${picked === "org" ? "shadow-[0_28px_64px_rgba(0,0,0,.22)]" : "hairline"}`}
         style={{ borderColor: picked === "org" ? "#0e9f6e" : undefined }} data-side="org"
       >
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 origin-top-left -skew-y-3 bg-[linear-gradient(100deg,#2160D6,#2f6bff_45%,#7B8CFF_85%,#FFC145_130%)]" /><p className="absolute left-8 top-6 text-[22px] font-bold uppercase tracking-[0.18em] text-[#FFC145]">Custom</p><div>
           <div>
             <p className="text-xs font-semibold tracking-[0.22em] text-muted">// SEEBOARD ORGANIZATION</p>
-            <p className="mt-5 flex flex-wrap items-center gap-3 text-6xl font-semibold tracking-tight">
+            <p className="mt-5 flex flex-wrap items-center gap-3 text-5xl font-semibold tracking-tight">
               Custom
               <span className="rounded-full border border-gold/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Coming soon</span>
             </p>
