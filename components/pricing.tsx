@@ -3,152 +3,119 @@
 import { useState } from "react";
 import { TRY_URL } from "@/lib/config";
 
-/** Minimal, interactive pricing: pick a card, the lessons-per-day bar
- *  animates to that plan. Facts unchanged — Free now, Pro coming soon. */
-
 const PLANS = [
   {
-    id: "free",
-    name: "Free",
-    price: "৳0",
-    per: "forever",
-    lessons: 15,
-    accent: "#2f6bff",
-    features: [
-      "15 lessons a day",
-      "Powered by Gemini",
-      "Voice narration with captions",
-      "English & Bangla",
-      "Ask by typing, voice, sketch or upload",
-    ],
+    id: "free", name: "Free", tag: "// SEEBOARD FREE", price: "৳0", per: "// FOREVER",
+    lessons: 15, accent: "#2f6bff", divider: "FREE, FOREVER:",
+    features: ["15 drawn lessons a day", "Powered by Gemini", "Voice narration with captions", "English & Bangla", "Ask by typing, voice, sketch or upload"],
   },
   {
-    id: "pro",
-    name: "Pro",
-    price: "৳399",
-    per: "/month",
-    lessons: 80,
-    accent: "#8b5cf6",
-    features: [
-      "For individual learners",
-      "80 lessons a day",
-      "Powered by Claude",
-      "Lessons at your level: Beginner, Intermediate, Advanced",
-      "Maths checked with real calculations",
-      "Finds your saved lessons that already answer a question",
-      "More voice narration each day",
-    ],
-  },
-  {
-    id: "org",
-    name: "Organization",
-    price: "Custom",
-    per: "",
-    lessons: 80,
-    accent: "#0e9f6e",
-    features: [
-      "For schools, universities and edtech teams",
-      "Classrooms and cohorts on one board",
-      "Teacher dashboards and shared lessons",
-      "Onboarding and support for your team",
-      "We are open to collaboration — talk to us",
-    ],
+    id: "pro", name: "Pro", tag: "// SEEBOARD PRO", price: "৳399", per: "// MONTH",
+    lessons: 80, accent: "#2f6bff", divider: "EVERYTHING IN FREE, PLUS:",
+    features: ["For individual learners", "80 drawn lessons a day", "Powered by Claude", "Beginner, Intermediate, Advanced levels", "Maths checked with real calculations", "Saved-lesson matching", "More voice narration each day"],
   },
 ] as const;
 
-export function Pricing() {
-  const [picked, setPicked] = useState<(typeof PLANS)[number]["id"]>("free");
-  const plan = PLANS.find((p) => p.id === picked)!;
+const ORG_FEATURES = [
+  "For schools, universities and edtech teams",
+  "Classrooms and cohorts on one board",
+  "Teacher dashboards and shared lessons",
+  "Onboarding and support for your team",
+  "We are open to collaboration — talk to us",
+];
 
+function Feature({ text, light }: { text: string; light?: boolean }) {
+  return (
+    <li className={`flex items-start gap-3 text-[15px] ${light ? "text-ink/85 dark:text-white/90" : "text-muted"}`}>
+      <svg className="mt-0.5 flex-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3Z" /><path d="M19 15l.8 2L22 18l-2.2 1L19 21l-.8-2L16 18l2.2-1L19 15Z" />
+      </svg>
+      {text}
+    </li>
+  );
+}
+
+export function Pricing() {
+  const [picked, setPicked] = useState<string>("pro");
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-3" role="group" aria-label="Choose a plan to compare">
+      <div className="-mx-5 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0 lg:pb-0" role="group" aria-label="Choose a plan">
         {PLANS.map((p) => {
           const active = picked === p.id;
+          const highlight = p.id === "pro";
           return (
             <article
               key={p.id}
               onClick={() => setPicked(p.id)}
-              className={`board-dots relative min-h-[580px] cursor-pointer overflow-hidden rounded-2xl border bg-surface p-7 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 ${
-                active ? "shadow-[0_28px_64px_rgba(0,0,0,.22)] md:scale-[1.02]" : "hairline opacity-85 hover:opacity-100"
-              }`}
-              style={{ borderColor: active ? p.accent : undefined, background: `linear-gradient(165deg, color-mix(in srgb, ${p.accent} ${active ? 14 : 6}%, var(--surface)), var(--surface) 65%)` }}
+              className={`${highlight ? "pro-float text-ink dark:text-white" : "lg:mt-12"} relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border p-8 pt-24 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 min-h-[600px] lg:min-h-[640px] ${active ? "shadow-[0_28px_64px_rgba(0,0,0,.25)]" : "hairline"}`}
+              style={{
+                borderColor: active ? p.accent : undefined,
+                background: highlight
+                  ? "linear-gradient(180deg, var(--surface) 30%, color-mix(in srgb, #2160D6 55%, var(--surface)) 72%, #1b8fd6 115%)"
+                  : "var(--surface)",
+                
+              }}
             >
-              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5" style={{ background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)` }} />
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                <h3 className="flex flex-wrap items-center gap-3 text-xl font-semibold" style={{ color: p.accent }}>
-                  {p.name}
-                  {p.id !== "free" && (
-                    <span className="rounded-full border border-gold/60 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
-                      Coming soon
-                    </span>
-                  )}
-                </h3>
-                <p className="text-3xl font-semibold tracking-tight">
-                  {p.price}
-                  <span className="ml-1.5 text-sm font-normal text-muted">{p.per}</span>
-                </p>
-              </div>
-              <p className="mt-5 text-base font-semibold not-italic text-ink/90">
-                {p.lessons} drawn lessons every day
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 origin-top-left -skew-y-3 bg-[linear-gradient(100deg,#2160D6,#2f6bff_45%,#7B8CFF_85%,#FFC145_130%)]" />
+              <p className="absolute left-8 top-6 text-[22px] font-bold uppercase tracking-[0.18em] text-[#FFC145]">{p.name}</p>
+              <p className={`text-xs font-semibold tracking-[0.22em] ${highlight ? "text-blue-700 dark:text-sky-200" : "text-muted"}`}>{p.tag}</p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-3">
+                <span className="text-6xl font-semibold tracking-tight">{p.price}</span>
+                <span className={`text-sm tracking-widest ${highlight ? "text-ink/60 dark:text-white/70" : "text-muted"}`}>{p.per}</span>
+                {p.id !== "free" && <span className="rounded-full border border-gold/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Coming soon</span>}
               </p>
-              <ul className="mt-5 space-y-2.5 text-[15px] text-muted">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-2.5">
-                    <span style={{ color: p.accent }} aria-hidden="true">✓</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setPicked(p.id);
-                }}
-                aria-pressed={active}
-                className="mt-7 min-h-11 w-full rounded-full border hairline px-5 font-medium text-ink transition-colors"
-                style={active ? { borderColor: p.accent, backgroundColor: `color-mix(in srgb, ${p.accent} 12%, transparent)` } : undefined}
+              <a
+                href={TRY_URL} target="_blank" rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className={`mt-7 flex min-h-12 w-full items-center justify-center rounded-full font-semibold transition-[filter] hover:brightness-110 ${highlight ? "bg-gradient-to-r from-sky-400 to-sky-500 text-white" : "bg-ink/10 text-ink"}`}
               >
-                {active ? `${p.name} selected` : `Compare ${p.name}`}
-              </button>
+                {p.id === "free" ? "Start for free" : "Start with Pro ›"}
+              </a>
+              <div className="mt-8 flex items-center gap-4" aria-hidden="true">
+                <span className={`h-px flex-1 ${highlight ? "bg-ink/20 dark:bg-white/25" : "bg-[var(--hairline)]"}`} />
+                <span className={`text-[11px] tracking-[0.22em] ${highlight ? "text-ink/60 dark:text-white/70" : "text-muted"}`}>{p.divider}</span>
+                <span className={`h-px flex-1 ${highlight ? "bg-ink/20 dark:bg-white/25" : "bg-[var(--hairline)]"}`} />
+              </div>
+              <ul className="mt-6 space-y-3.5">
+                {p.features.map((f) => <Feature key={f} text={f} light={highlight} />)}
+              </ul>
             </article>
           );
         })}
+      {/* Organization card */}
+      <article
+        onClick={() => setPicked("org")}
+        className={`relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border bg-surface p-8 pt-24 min-h-[600px] lg:min-h-[640px] transition-all duration-500 hover:-translate-y-1 ${picked === "org" ? "shadow-[0_28px_64px_rgba(0,0,0,.22)]" : "hairline"}`}
+        style={{ borderColor: picked === "org" ? "#0e9f6e" : undefined }} data-side="org"
+      >
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 origin-top-left -skew-y-3 bg-[linear-gradient(100deg,#2160D6,#2f6bff_45%,#7B8CFF_85%,#FFC145_130%)]" /><p className="absolute left-8 top-6 text-[22px] font-bold uppercase tracking-[0.18em] text-[#FFC145]">Custom</p><div>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.22em] text-muted">// SEEBOARD ORGANIZATION</p>
+            <p className="mt-5 flex flex-wrap items-center gap-3 text-6xl font-semibold tracking-tight">
+              Custom
+              <span className="rounded-full border border-gold/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">Coming soon</span>
+            </p>
+            <a href={TRY_URL} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
+              className="mt-7 flex min-h-12 w-full max-w-sm items-center justify-center rounded-full bg-gradient-to-r from-sky-400 to-sky-500 font-semibold text-white transition-[filter] hover:brightness-110">
+              Contact us ›
+            </a>
+          </div>
+          <ul className="mt-8 space-y-3.5">
+            {ORG_FEATURES.map((f) => <Feature key={f} text={f} />)}
+          </ul>
+        </div>
+      </article>
       </div>
 
-      {/* Lessons-per-day bar for the picked plan */}
-      <div className="mx-auto mt-10 max-w-2xl" aria-live="polite">
-        <div className="flex items-baseline justify-between text-sm text-muted">
-          <span>
-            <span className="font-semibold text-ink">{plan.name}</span> · lessons per day
-          </span>
-          <span className="text-base font-semibold" style={{ color: plan.accent }}>
-            {plan.lessons} / day
-          </span>
-        </div>
-        <div className="mt-2.5 h-3 overflow-hidden rounded-full bg-[var(--hairline)]">
-          <div
-            className="h-full rounded-full transition-all duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)]"
-            style={{ width: `${(plan.lessons / 80) * 100}%`, backgroundColor: plan.accent }}
-          />
-        </div>
-        <p className="mt-4 text-center text-sm text-muted">
-          {picked === "free"
-            ? "Start free today — no card, no sign-up wall for your first lessons."
-            : "Pro payment is coming soon. Start free today and your lessons carry over."}
-        </p>
-        <div className="mt-5 text-center">
-          <a
-            href={TRY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-cta px-7 font-semibold text-white transition-[filter] hover:brightness-125"
-          >
-            Start free
-          </a>
-        </div>
+      <div className="mt-2 flex items-center justify-center gap-3 text-muted lg:hidden" aria-hidden="true">
+        <span>‹</span>
+        <span className="flex gap-1.5"><i className="h-1.5 w-5 rounded-full bg-accent" /><i className="h-1.5 w-1.5 rounded-full bg-muted/50" /><i className="h-1.5 w-1.5 rounded-full bg-muted/50" /></span>
+        <span className="text-xs tracking-widest">SWIPE</span>
+        <span>›</span>
       </div>
+      <p className="mt-8 text-center text-sm text-muted">
+        No card to start. Pro and Organization are coming soon — start free today and your lessons carry over.
+      </p>
     </div>
   );
 }
