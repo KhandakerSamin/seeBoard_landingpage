@@ -17,11 +17,11 @@ const PLANS = [
 ] as const;
 
 const ORG_FEATURES = [
-  "For schools, universities and edtech teams",
+  "For schools, universities and edtech",
   "Classrooms and cohorts on one board",
   "Teacher dashboards and shared lessons",
   "Onboarding and support for your team",
-  "We are open to collaboration — talk to us",
+  "We are open to collaboration",
 ];
 
 function Feature({ text, light }: { text: string; light?: boolean }) {
