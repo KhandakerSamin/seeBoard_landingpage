@@ -199,7 +199,7 @@ export function Navbar() {
         >
           <a href="#top" className="flex min-h-11 items-center gap-2" aria-label="SeeBoard — back to top">
             <Image src="/logo.svg" alt="" width={28} height={28} priority />
-            <LogoWordmark className="text-lg" />
+            <LogoWordmark className="hidden text-lg min-[380px]:block" />
           </a>
           <span className="flex items-center gap-1.5">
             <ThemeSwitch />
