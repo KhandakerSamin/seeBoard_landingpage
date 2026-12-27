@@ -201,7 +201,10 @@ export function Navbar() {
             <Image src="/logo.svg" alt="" width={28} height={28} priority />
             <LogoWordmark className="text-lg" />
           </a>
-          <TryLink className="px-4 text-sm" />
+          <span className="flex items-center gap-1.5">
+            <ThemeSwitch />
+            <TryLink className="px-4 text-sm" />
+          </span>
         </nav>
       </header>
 
@@ -240,7 +243,7 @@ export function Navbar() {
               </a>
             ))}
             <span className="fade-in" style={{ "--fade-delay": "0.2s" } as React.CSSProperties}>
-              <ThemeSwitch withLabel />
+              <ThemeSwitch />
             </span>
           </nav>
         )}
