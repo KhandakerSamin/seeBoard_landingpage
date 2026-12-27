@@ -38,7 +38,7 @@ const notoBengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://seeboardbd.vercel.app"),
+  metadataBase: new URL("https://www.seeboard.online"),
   title: "SeeBoard — Ask anything. Watch it drawn and explained.",
   description:
     "SeeBoard is an AI whiteboard tutor that draws, animates and narrates a short lesson step by step — in English or Bangla. Circle what confuses you and ask again.",
@@ -47,7 +47,13 @@ export const metadata: Metadata = {
     description:
       "An AI whiteboard tutor that teaches by drawing, not by walls of text. Circle what confuses you and ask again.",
     type: "website",
+    url: "https://www.seeboard.online/",
+    siteName: "SeeBoard",
+    locale: "en_US",
   },
+  alternates: { canonical: "/" },
+  keywords: ["AI tutor", "whiteboard tutor", "SeeBoard", "learn by drawing", "Bangla AI tutor", "online learning Bangladesh"],
+  robots: { index: true, follow: true },
   twitter: {
     card: "summary_large_image",
     title: "SeeBoard — Ask anything. Watch it drawn and explained.",
@@ -69,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `(function(){try{var t=localStorage.getItem('seeboard-theme')||'system';var dark=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.themeChoice=t;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
           }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "SeeBoard", url: "https://www.seeboard.online/", applicationCategory: "EducationalApplication", operatingSystem: "Web", description: "An AI whiteboard tutor that draws, animates and narrates a short lesson step by step, in English or Bangla.", offers: { "@type": "Offer", price: "0", priceCurrency: "BDT" } }) }} />
         {children}
       </body>
     </html>
