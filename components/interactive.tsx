@@ -228,7 +228,7 @@ export function LearnYourWay() {
           <path d="M70 470 H420 M70 470 V40" fill="none" stroke="var(--hairline)" strokeWidth="2" />
           <path d="M80 450 C180 440 210 330 260 250 C310 170 350 110 415 60" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
           {LEVELS.map((l, i) => {
-            const pts = [[170, 428], [285, 248], [410, 82]][i];
+            const pts = [[163, 408], [260, 250], [387, 83]][i];
             const active = level === l;
             return (
               <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
@@ -241,7 +241,7 @@ export function LearnYourWay() {
               </g>
             );
           })}
-          <path d={`M${[170,285,410][levelIndex] - 70} ${[428,248,82][levelIndex] + 46} L${[170,285,410][levelIndex] + 76} ${[428,248,82][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
+          <path d={`M${[163,260,387][levelIndex] - 70} ${[408,250,83][levelIndex] + 46} L${[163,260,387][levelIndex] + 76} ${[408,250,83][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
         </svg>
 
         <p key={`${level}-${lang}`} lang={lang === "bn" ? "bn" : "en"}
