@@ -25,22 +25,17 @@ export default function OpengraphImage() {
         )}
         {/* drawn curve + gold tangent, like the board */}
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <path d="M640 560 Q900 120 1160 90" fill="none" stroke="rgba(234,241,255,.85)" strokeWidth="5" strokeLinecap="round" />
-          <path d="M820 430 L1080 250" fill="none" stroke="#FFC145" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="972" cy="326" r="13" fill="#FFC145" />
-          <ellipse cx="972" cy="326" rx="86" ry="56" fill="none" stroke="#FF7A5C" strokeWidth="4" strokeDasharray="12 10" />
+          <path d="M900 580 Q1040 200 1170 110" fill="none" stroke="rgba(234,241,255,.85)" strokeWidth="5" strokeLinecap="round" />
+          <path d="M960 450 L1140 300" fill="none" stroke="#FFC145" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="1058" cy="368" r="13" fill="#FFC145" />
+          <ellipse cx="1058" cy="368" rx="86" ry="56" fill="none" stroke="#FF7A5C" strokeWidth="4" strokeDasharray="12 10" />
         </svg>
         {symbols.map(([t, x, y, fs, col]) => (
           <div key={t} style={{ position: "absolute", left: x, top: y, fontSize: fs, color: col, display: "flex", fontStyle: "italic" }}>{t}</div>
         ))}
         <div style={{ display: "flex", alignItems: "center", gap: 20, position: "relative" }}>
-          <svg width="80" height="80" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="15" fill="#2160D6" />
-            <path d="M15 18Q29.5 62 44 18" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
-            <path d="M25.84 48.36L45.16 24.11" stroke="#FFC145" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="35.5" cy="36.23" r="4.4" fill="#FFC145" stroke="#FFFFFF" strokeWidth="2" />
-          </svg>
-          <div style={{ fontSize: 52, fontWeight: 700, letterSpacing: -1 }}>SeeBoard</div>
+          <svg width="84" height="84" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2160D6" /><path d="M15 18Q29.5 62 44 18" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" /><path d="M25.84 48.36L45.16 24.11" stroke="#FFC145" strokeWidth="4" strokeLinecap="round" /><circle cx="35.5" cy="36.23" r="4.4" fill="#FFC145" stroke="#FFFFFF" strokeWidth="2" /></svg>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}><span style={{ fontSize: 62, fontStyle: "italic", fontFamily: "Georgia, serif" }}>See</span><span style={{ fontSize: 54, fontWeight: 600, letterSpacing: -1 }}>Board</span></div>
         </div>
         <div style={{ marginTop: 64, fontSize: 62, fontWeight: 700, lineHeight: 1.08, maxWidth: 780, position: "relative" }}>
           Ask anything. Watch it drawn and explained.
@@ -48,9 +43,9 @@ export default function OpengraphImage() {
         <div style={{ marginTop: 24, fontSize: 27, color: "#A9BCDD", maxWidth: 760, lineHeight: 1.4, position: "relative" }}>
           An AI whiteboard tutor that draws, animates and narrates — in English or Bangla.
         </div>
-        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 18, position: "relative" }}>
+        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, position: "relative" }}>
           <div style={{ background: "#2160D6", borderRadius: 999, padding: "14px 32px", fontSize: 26, fontWeight: 600 }}>Try SeeBoard free</div>
-          <div style={{ fontSize: 26, fontWeight: 600, color: "#EAF1FF", border: "2px solid rgba(234,241,255,.55)", borderRadius: 999, padding: "12px 28px", display: "flex" }}>seeboard.online</div>
+          <div style={{ fontSize: 26, fontWeight: 600, color: "#EAF1FF", border: "2.5px solid #FFC145", background: "rgba(255,193,69,.14)", borderRadius: 999, padding: "12px 28px", display: "flex" }}>seeboard.online</div>
         </div>
       </div>
     ),
