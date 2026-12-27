@@ -34,23 +34,23 @@ export default function OpengraphImage() {
           <div key={t} style={{ position: "absolute", left: x, top: y, fontSize: fs, color: col, display: "flex", fontStyle: "italic" }}>{t}</div>
         ))}
         <div style={{ display: "flex", alignItems: "center", gap: 20, position: "relative" }}>
-          <svg width="76" height="76" viewBox="0 0 64 64">
+          <svg width="80" height="80" viewBox="0 0 64 64">
             <rect width="64" height="64" rx="15" fill="#2160D6" />
-            <path d="M10 48 Q32 6 54 16" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" />
-            <path d="M24 44 L48 22" fill="none" stroke="#FFC145" strokeWidth="4" strokeLinecap="round" />
-            <circle cx="40" cy="29" r="5" fill="#FFC145" />
+            <path d="M15 18Q29.5 62 44 18" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M25.84 48.36L45.16 24.11" stroke="#FFC145" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="35.5" cy="36.23" r="4.4" fill="#FFC145" stroke="#FFFFFF" strokeWidth="2" />
           </svg>
           <div style={{ fontSize: 52, fontWeight: 700, letterSpacing: -1 }}>SeeBoard</div>
         </div>
-        <div style={{ marginTop: 64, fontSize: 68, fontWeight: 700, lineHeight: 1.08, maxWidth: 820, position: "relative" }}>
+        <div style={{ marginTop: 64, fontSize: 62, fontWeight: 700, lineHeight: 1.08, maxWidth: 780, position: "relative" }}>
           Ask anything. Watch it drawn and explained.
         </div>
         <div style={{ marginTop: 24, fontSize: 27, color: "#A9BCDD", maxWidth: 760, lineHeight: 1.4, position: "relative" }}>
           An AI whiteboard tutor that draws, animates and narrates — in English or Bangla.
         </div>
-        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 18, position: "relative" }}>
+        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 18, position: "relative" }}>
           <div style={{ background: "#2160D6", borderRadius: 999, padding: "14px 32px", fontSize: 26, fontWeight: 600 }}>Try SeeBoard free</div>
-          <div style={{ fontSize: 26, color: "#A9BCDD" }}>seeboard.online</div>
+          <div style={{ fontSize: 26, fontWeight: 600, color: "#EAF1FF", border: "2px solid rgba(234,241,255,.55)", borderRadius: 999, padding: "12px 28px", display: "flex" }}>seeboard.online</div>
         </div>
       </div>
     ),
