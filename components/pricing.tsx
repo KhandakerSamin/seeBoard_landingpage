@@ -47,7 +47,7 @@ export function Pricing() {
             <article
               key={p.id}
               onClick={() => setPicked(p.id)}
-              className={`${highlight ? "pro-float text-ink dark:text-white" : "lg:mt-8"} relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border p-7 pt-20 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 min-h-[520px] lg:min-h-[540px] ${active ? "shadow-[0_28px_64px_rgba(0,0,0,.25)]" : "hairline"}`}
+              className={`${highlight ? "pro-float text-ink dark:text-white" : "lg:mt-14"} relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border p-7 pt-20 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 min-h-[520px] lg:min-h-[540px] ${active ? "shadow-[0_28px_64px_rgba(0,0,0,.25)]" : "hairline"}`}
               style={{
                 borderColor: active ? p.accent : undefined,
                 background: highlight
