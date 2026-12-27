@@ -1,9 +1,16 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+
+const PARTS = [
+  { id: "pairs", label: "Base pairs", text: "A pairs with T, G pairs with C — the rungs of the ladder carry the code." },
+  { id: "backbone", label: "Sugar-phosphate backbone", text: "The two twisting rails hold everything together and protect the code inside." },
+  { id: "bonds", label: "Hydrogen bonds", text: "Weak bonds between pairs — strong enough to hold, weak enough to unzip when the cell copies DNA." },
+] as const;
 
 export function DnaHelix() {
   const ref = useRef<HTMLDivElement>(null);
+  const [part, setPart] = useState<(typeof PARTS)[number]>(PARTS[0]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -71,5 +78,23 @@ export function DnaHelix() {
       el.removeChild(renderer.domElement);
     };
   }, []);
-  return <div ref={ref} className="h-64 w-full cursor-grab touch-pan-y sm:h-80" role="img" aria-label="Interactive DNA double helix — move your pointer or finger over it" />;
+  return (
+    <div>
+      <div className="relative">
+        <div ref={ref} className="h-64 w-full cursor-grab touch-pan-y sm:h-80" role="img" aria-label="Interactive DNA double helix — move your pointer or finger over it" />
+        <span className="pointer-events-none absolute left-[6%] top-6 hidden rounded-full border hairline bg-surface/80 px-3 py-1 text-xs text-muted backdrop-blur sm:block">A—T · G—C</span>
+        <span className="pointer-events-none absolute right-[6%] top-10 hidden rounded-full border hairline bg-surface/80 px-3 py-1 text-xs text-muted backdrop-blur sm:block">double helix</span>
+        <span className="pointer-events-none absolute bottom-8 left-[12%] hidden rounded-full border hairline bg-surface/80 px-3 py-1 text-xs text-muted backdrop-blur sm:block">backbone</span>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        {PARTS.map((p) => (
+          <button key={p.id} type="button" onClick={() => setPart(p)} aria-pressed={part.id === p.id}
+            className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${part.id === p.id ? "border-transparent bg-accent text-white" : "hairline text-muted hover:text-ink"}`}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+      <p className="mx-auto mt-4 max-w-xl text-center font-serif text-lg italic text-muted">{part.text}</p>
+    </div>
+  );
 }
