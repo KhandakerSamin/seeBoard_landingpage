@@ -7,7 +7,7 @@ const PLANS = [
   {
     id: "free", name: "Free", tag: "// SEEBOARD FREE", price: "৳0", per: "// FOREVER",
     lessons: 15, accent: "#2f6bff", divider: "FREE, FOREVER:",
-    features: ["15 drawn lessons a day", "Powered by Gemini", "Voice narration with captions", "English & Bangla", "Ask by typing, voice, sketch or upload"],
+    features: ["15 drawn lessons a day", "Powered by Gemini", "Voice narration with captions", "English & Bangla", "Ask by typing, voice, sketch or upload", "Circle what confuses you and ask again"],
   },
   {
     id: "pro", name: "Pro", tag: "// SEEBOARD PRO", price: "৳399", per: "// MONTH",
