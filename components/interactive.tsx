@@ -76,16 +76,35 @@ function AskArt({ id }: { id: string }) {
 export function AskAnyWay() {
   const [tab, setTab] = useState<(typeof ASK_TABS)[number]["id"]>("type");
   const [touched, setTouched] = useState(false);
+  const [inView, setInView] = useState(false);
   const reduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (touched || reduced) return;
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTab(ASK_TABS[0].id);
+          setInView(true);
+        } else {
+          setInView(false);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (touched || reduced || !inView) return;
     const t = setInterval(() => {
       setTab((cur) => ASK_TABS[(ASK_TABS.findIndex((x) => x.id === cur) + 1) % ASK_TABS.length].id);
     }, 3000);
     return () => clearInterval(t);
-  }, [touched, reduced]);
+  }, [touched, reduced, inView]);
   return (
-    <div className="flex flex-col gap-3 md:h-[460px] md:flex-row" role="tablist" aria-label="Ways to ask">
+    <div ref={rootRef} className="flex flex-col gap-3 md:h-[460px] md:flex-row" role="tablist" aria-label="Ways to ask">
       {ASK_TABS.map((t) => {
         const active = tab === t.id;
         return (
@@ -154,136 +173,13 @@ export function LearnYourWay() {
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("Beginner");
   const [lang, setLang] = useState<"en" | "bn">("en");
   const [touched, setTouched] = useState(false);
+  const [inView, setInView] = useState(false);
   const reduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (touched || reduced) return;
-    let i = 0;
-    const seq: [(typeof LEVELS)[number], "en" | "bn"][] = [
-      ["Beginner", "en"], ["Beginner", "bn"],
-      ["Intermediate", "en"], ["Intermediate", "bn"],
-      ["Advanced", "en"], ["Advanced", "bn"],
-    ];
-    const t = setInterval(() => {
-      i = (i + 1) % seq.length;
-      setLevel(seq[i][0]);
-      setLang(seq[i][1]);
-    }, 3000);
-    return () => clearInterval(t);
-  }, [touched, reduced]);
-  const levelIndex = LEVELS.indexOf(level);
-  return (
-    <div className="grid items-start gap-10 lg:grid-cols-2">
-      <div className="lg:pt-10">
-        <h3 className="text-2xl font-semibold">Your notes, taught back to you</h3>
-        <p className="mt-3 leading-relaxed text-muted">
-          Open your own document in SeeBoard, mark what is unclear on the page, and the tutor
-          explains it right there — or teaches the whole document section by section.
-        </p>
-        <h3 className="mt-10 text-2xl font-semibold">One lesson, three depths</h3>
-        <p className="mt-3 leading-relaxed text-muted">
-          The same topic, drawn at Beginner, Intermediate or Advanced level on Pro — and explained
-          in your language. English and Bangla today, with more languages on the way: six in total
-          are planned.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-2" aria-label="Languages">
-          {["English", "বাংলা", "+ 4 more coming"].map((l, i) => (
-            <span key={l} className="rounded-full px-4 py-2 text-sm font-medium" style={{ border: `1.5px solid ${i < 2 ? "var(--accent)" : "var(--hairline)"}`, color: i < 2 ? "var(--ink)" : "var(--muted)" }}>
-              {l}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Tall diagram with controls integrated */}
-      <div
-        className="relative overflow-hidden rounded-[32px] border hairline p-6 sm:p-8"
-        style={{ background: "linear-gradient(170deg, color-mix(in srgb, var(--accent) 14%, var(--surface)), var(--surface) 55%, color-mix(in srgb, #ffc145 10%, var(--surface)))" }}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex overflow-hidden rounded-full border hairline" role="group" aria-label="Teaching language">
-            {([["en", "English"], ["bn", "বাংলা"]] as const).map(([l, label]) => (
-              <button key={l} type="button" aria-pressed={lang === l}
-                onClick={() => { setLang(l); setTouched(true); }}
-                className={`min-h-11 px-4 text-sm font-medium transition-colors ${lang === l ? "bg-ink text-board" : "text-muted hover:text-ink"}`}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <span className="font-serif italic text-muted">one curve, three depths</span>
-        </div>
-
-        <svg viewBox="0 0 500 520" className="mx-auto mt-2 block h-auto w-full max-w-md" role="img" aria-label="A tall curve climbing through Beginner, Intermediate and Advanced">
-          <path d="M70 470 H420 M70 470 V40" fill="none" stroke="var(--hairline)" strokeWidth="2" />
-          <path d="M80 450 C180 440 210 330 260 250 C310 170 350 110 415 60" fill="none" stroke="var(--ink)" strokeWidth="4" strokeLinecap="round" />
-          {LEVELS.map((l, i) => {
-            const pts = [[170, 428], [285, 248], [410, 82]][i];
-            const active = level === l;
-            return (
-              <g key={l} onClick={() => { setLevel(l); setTouched(true); }} className="cursor-pointer">
-                <circle cx={pts[0]} cy={pts[1]} r={active ? 15 : 10} fill={active ? "#ffc145" : "var(--surface)"} stroke="var(--accent)" strokeWidth="3" style={{ transition: "all .4s" }} />
-                <text x={pts[0] - 30} y={pts[1] - 16} textAnchor="end" fill={active ? "var(--ink)" : "var(--muted)"} fontSize="17" fontWeight={active ? 600 : 400} stroke="var(--surface)" strokeWidth="7" paintOrder="stroke" strokeLinejoin="round">{l}</text>
-                {l !== "Beginner" && (<>
-                  <rect x={pts[0] + 20} y={pts[1] - 11} width="38" height="20" rx="10" fill="#ffc145" />
-                  <text x={pts[0] + 39} y={pts[1] + 3.5} textAnchor="middle" fill="#14213d" fontSize="11.5" fontWeight="700">Pro</text>
-                </>)}
-              </g>
-            );
-          })}
-          <path d={`M${[170,285,410][levelIndex] - 70} ${[428,248,82][levelIndex] + 46} L${[170,285,410][levelIndex] + 76} ${[428,248,82][levelIndex] - 40}`} fill="none" stroke="#ffc145" strokeWidth="3.5" strokeLinecap="round" style={{ transition: "all .5s" }} />
-        </svg>
-
-        <p key={`${level}-${lang}`} lang={lang === "bn" ? "bn" : "en"}
-          className="fade-in mx-auto min-h-24 max-w-md text-center font-serif text-lg italic leading-relaxed text-ink/95" aria-live="polite">
-          {SAMPLE[level][lang]}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-
-/* Lesson gallery.                                                    */
-/* ------------------------------------------------------------------ */
-
-
-export function FinalCurve() {
-  const reduced = useReducedMotion();
-  return (
-    <svg viewBox="0 0 560 200" className="mx-auto block h-auto w-full max-w-xl" aria-hidden="true">
-      <motion.path
-        d="M40 30 Q280 330 520 30"
-        fill="none"
-        stroke="var(--ink)"
-        strokeWidth="4"
-        strokeLinecap="round"
-        initial={{ pathLength: reduced ? 1 : 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 1.6, ease: EASE }}
-      />
-      <motion.path
-        d="M300 168 L470 62"
-        fill="none"
-        stroke="#FFC145"
-        strokeWidth="4"
-        strokeLinecap="round"
-        initial={{ pathLength: reduced ? 1 : 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.8, delay: reduced ? 0 : 1.3, ease: EASE }}
-      />
-      <motion.circle
-        cx="392"
-        cy="111"
-        r="8"
-        fill="#FFC145"
-        stroke="var(--board)"
-        strokeWidth="3"
-        initial={{ opacity: reduced ? 1 : 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.4, delay: reduced ? 0 : 1.9 }}
-      />
-    </svg>
-  );
-}
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          
