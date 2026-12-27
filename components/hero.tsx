@@ -182,8 +182,8 @@ function Character({ girl, stage }: { girl?: boolean; stage: number }) {
   );
 }
 
-function StageIcon({ stage }: { stage: number }) {
-  const common = "absolute top-[11%] left-[62%] rotate-12 transition-opacity duration-500";
+function StageIcon({ stage, flip }: { stage: number; flip?: boolean }) {
+  const common = `absolute top-[11%] ${flip ? "right-[62%] -rotate-12" : "left-[62%] rotate-12"} transition-opacity duration-500`;
   if (stage === 0) return <svg viewBox="0 0 24 24" className={`${common} h-8 w-8 text-muted`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 9a3 3 0 1 1 4.6 2.3c-.9.4-1.6 1-1.6 2.2" /><circle cx="12" cy="18" r="1" fill="currentColor" /></svg>;
   if (stage === 1) return <svg viewBox="0 0 24 24" className={`${common} h-9 w-9 text-[#ffc145]`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 10px rgba(255,193,69,.85))" }}><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z" /></svg>;
   if (stage === 3) return <span className={`${common} flex gap-1`}>{[0,1,2].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-6 w-6 text-[#ffc145]" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" /></svg>)}</span>;
@@ -200,7 +200,7 @@ function StoryCharacters({ progress }: { progress: number }) {
         <div key={side} className="absolute bottom-[5dvh] h-[40dvh] w-[18dvh] transition-all duration-500" style={{ [side]: `calc(1.8vw - ${out}px)` }}>
           <div className="relative h-full w-full" style={{ animation: stage >= 3 ? "story-bounce 1.1s ease-in-out infinite alternate" : undefined }}>
             <Character girl={side === "left"} stage={stage} />
-            <StageIcon stage={stage} />
+            <StageIcon stage={stage} flip={side === "right"} />
           </div>
         </div>
       ))}
