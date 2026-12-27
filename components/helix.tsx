@@ -12,12 +12,12 @@ export function DnaHelix() {
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 100);
-    camera.position.z = 9;
+    camera.position.z = 7.2;
     const group = new THREE.Group();
     scene.add(group);
     const cols = [0x2f6bff, 0xffc145, 0x5fe3b5, 0xff7a5c];
     const N = 90;
-    const sphere = new THREE.SphereGeometry(0.09, 16, 16);
+    const sphere = new THREE.SphereGeometry(0.13, 20, 20);
     for (let i = 0; i < N; i++) {
       const t = i / (N - 1);
       const x = (t - 0.5) * 8.4;
@@ -53,9 +53,9 @@ export function DnaHelix() {
     el.addEventListener("pointermove", onMove);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const tick = (now: number) => {
-      group.rotation.x += (ty - group.rotation.x) * 0.05;
-      group.rotation.y += (tx - group.rotation.y) * 0.05;
-      if (!reduced) group.rotation.z = Math.sin(now / 2400) * 0.06;
+      if (!reduced) group.rotation.x += 0.008 + Math.abs(tx) * 0.02;
+      group.rotation.y += (tx * 0.6 - group.rotation.y) * 0.05;
+      group.rotation.z += (ty * 0.35 - group.rotation.z) * 0.05;
       group.children.forEach((c, i) => {
         if (c instanceof THREE.Mesh) c.position.x += Math.sin(now / 900 + i) * 0.0006;
       });
