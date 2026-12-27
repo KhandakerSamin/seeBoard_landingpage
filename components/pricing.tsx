@@ -85,7 +85,7 @@ export function Pricing() {
       {/* Organization card */}
       <article
         onClick={() => setPicked("org")}
-        className={`relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border bg-surface p-7 pt-20 min-h-[520px] lg:min-h-[540px] transition-all duration-500 hover:-translate-y-1 ${picked === "org" ? "shadow-[0_28px_64px_rgba(0,0,0,.22)]" : "hairline"}`}
+        className={`relative w-[86vw] max-w-[380px] flex-none snap-center cursor-pointer overflow-hidden lg:w-auto lg:max-w-none rounded-bl-xl rounded-br-[72px] rounded-tl-[72px] rounded-tr-xl border bg-surface p-7 pt-20 lg:mt-14 min-h-[520px] lg:min-h-[540px] transition-all duration-500 hover:-translate-y-1 ${picked === "org" ? "shadow-[0_28px_64px_rgba(0,0,0,.22)]" : "hairline"}`}
         style={{ borderColor: picked === "org" ? "#0e9f6e" : undefined }} data-side="org"
       >
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-20 origin-top-left -skew-y-3 bg-[linear-gradient(100deg,#2160D6,#2f6bff_45%,#7B8CFF_85%,#FFC145_130%)]" /><p className="absolute left-8 top-6 text-[22px] font-bold uppercase tracking-[0.18em] text-[#FFC145]">Custom</p><div>
