@@ -161,44 +161,61 @@ function StudyScene({ paused }: { paused: boolean }) {
 }
 
 function Character({ girl, mood }: { girl?: boolean; mood: number }) {
-  const mouth = mood < 0.15 ? "M-9 14 Q0 7 9 14" : mood < 0.45 ? "M-7 12 Q0 12 7 12" : "M-10 10 Q0 20 10 10";
+  const skin = girl ? "#f2c29b" : "#d99a68";
+  const hair = girl ? "#3b2a20" : "#1f2430";
+  const top = girl ? "#ff7a5c" : "#2f6bff";
+  const bottom = girl ? "#7b8cff" : "#22304d";
+  const brow = mood < 0.15 ? "M-16 -8 L-5 -4 M16 -8 L5 -4" : "M-16 -7 Q-10 -10 -5 -7 M16 -7 Q10 -10 5 -7";
+  const mouth = mood < 0.15 ? "M-8 13 Q0 7 8 13" : mood < 0.45 ? "M-6 11 Q0 13 6 11" : "M-10 9 Q0 19 10 9";
+  const armL = mood > 0.45 ? "M-16 34 Q-38 22 -44 2" : mood > 0.15 ? "M-16 34 Q-34 44 -30 62" : "M-16 34 Q-30 30 -24 14";
+  const armR = mood > 0.45 ? "M16 34 Q38 22 44 2" : mood > 0.15 ? "M16 34 Q34 44 30 62" : "M16 34 Q30 30 24 14";
   return (
-    <svg viewBox="-60 -90 120 190" className="h-full w-full" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
-      {girl ? <path d="M-26 -38 Q-34 22 -20 44 M26 -38 Q34 22 20 44" stroke="#ff7a5c" /> : null}
-      <circle cx="0" cy="-34" r="27" fill="var(--surface)" />
-      {girl ? <path d="M-27 -40 Q0 -72 27 -40 Q12 -52 0 -50 Q-14 -52 -27 -40" fill="#ff7a5c" stroke="none" /> : <path d="M-27 -42 Q0 -68 27 -42 L27 -48 Q0 -62 -27 -48Z" fill="var(--accent)" stroke="none" />}
-      <circle cx="-10" cy="-34" r="2.6" fill="var(--ink)" stroke="none" />
-      <circle cx="10" cy="-34" r="2.6" fill="var(--ink)" stroke="none" />
-      <path d={mouth} transform="translate(0 -34)" />
-      <path d="M0 -7 V52" />
-      <path d={mood > 0.45 ? "M0 8 L-34 -16 M0 8 L34 -16" : "M0 8 L-30 34 M0 8 L30 34"} />
-      <path d="M0 52 L-22 92 M0 52 L22 92" />
-      {girl ? <path d="M-20 30 L20 30 L28 58 L-28 58Z" fill="#ff7a5c" fillOpacity=".35" stroke="none" /> : null}
+    <svg viewBox="-60 -95 120 205" className="h-full w-full drop-shadow-[0_18px_24px_rgba(20,33,61,.18)]" aria-hidden="true">
+      {girl ? <path d="M-28 -52 Q-38 10 -26 48 L-14 48 Q-20 0 -16 -44Z M28 -52 Q38 10 26 48 L14 48 Q20 0 16 -44Z" fill={hair} /> : null}
+      <path d={armL} fill="none" stroke={skin} strokeWidth="11" strokeLinecap="round" />
+      <path d={armR} fill="none" stroke={skin} strokeWidth="11" strokeLinecap="round" />
+      <path d="M-13 78 L-16 104 M13 78 L16 104" stroke={bottom} strokeWidth="15" strokeLinecap="round" />
+      <ellipse cx="-17" cy="108" rx="10" ry="4.5" fill="#14213d" />
+      <ellipse cx="17" cy="108" rx="10" ry="4.5" fill="#14213d" />
+      {girl ? <path d="M-19 26 Q0 18 19 26 L27 80 Q0 88 -27 80Z" fill={top} /> : <path d="M-20 24 Q0 16 20 24 L18 62 L-18 62Z" fill={top} />}
+      {!girl ? <path d="M-18 60 L18 60 L16 84 L-16 84Z" fill={bottom} /> : null}
+      <rect x="-7" y="8" width="14" height="16" rx="6" fill={skin} />
+      <circle cx="0" cy="-18" r="27" fill={skin} />
+      {girl ? <path d="M-28 -24 Q-26 -56 0 -56 Q26 -56 28 -24 Q18 -42 0 -42 Q-18 -42 -28 -24Z" fill={hair} /> : <path d="M-27 -26 Q-24 -54 2 -54 Q27 -52 27 -28 Q14 -42 -4 -40 Q-20 -38 -27 -26Z" fill={hair} />}
+      <g transform="translate(0 -18)" stroke="#14213d" strokeWidth="2.6" fill="none" strokeLinecap="round">
+        <path d={brow} />
+        <path d={mouth} />
+      </g>
+      <circle cx="-10" cy="-18" r="3" fill="#14213d" />
+      <circle cx="10" cy="-18" r="3" fill="#14213d" />
+      <circle cx="-17" cy="-7" r="5" fill="#ff7a5c" opacity=".45" />
+      <circle cx="17" cy="-7" r="5" fill="#ff7a5c" opacity=".45" />
     </svg>
   );
 }
 
 function StoryCharacters({ progress }: { progress: number }) {
-  const mood = progress;
-  const out = Math.min(1, progress / 0.3) * 46;
-  const bulb = progress > 0.13 && progress < 0.6 ? 1 : 0;
+  const out = Math.min(1, progress / 0.3) * 40;
+  const bulb = progress > 0.13 && progress < 0.62 ? 1 : 0;
   const happy = progress > 0.5 ? 1 : 0;
   const tense = progress < 0.16 ? 1 : 0;
   return (
     <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
-      {[{ girl: true, side: "left" as const }, { girl: false, side: "right" as const }].map(({ girl, side }) => (
-        <div key={side} className="absolute bottom-[7dvh] h-[34dvh] w-[15dvh] opacity-80 transition-transform duration-300"
-          style={{ [side]: `calc(2.5vw - ${out}px)`, transform: side === "right" ? "scaleX(-1)" : undefined }}>
-          <Character girl={girl} mood={mood} />
-          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-3xl font-bold text-muted transition-opacity duration-500" style={{ opacity: tense }}>?</span>
-          <span className="absolute -top-10 left-1/2 -translate-x-1/2 text-3xl transition-opacity duration-500" style={{ opacity: bulb }}>💡</span>
-          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-2xl text-[#ffc145] transition-opacity duration-500" style={{ opacity: happy }}>✦ ✦</span>
+      {(["left", "right"] as const).map((side) => (
+        <div key={side} className="absolute bottom-[5dvh] h-[42dvh] w-[19dvh] transition-all duration-500"
+          style={{ [side]: `calc(1.8vw - ${out}px)` }}>
+          <div className="relative h-full w-full" style={{ animation: happy ? "story-bounce 1.1s ease-in-out infinite alternate" : undefined }}>
+            <Character girl={side === "left"} mood={progress} />
+            <span className="absolute -top-9 left-1/2 -translate-x-1/2 text-4xl font-bold text-muted transition-opacity duration-500" style={{ opacity: tense }}>?</span>
+            <span className="absolute -top-11 left-1/2 -translate-x-1/2 text-4xl transition-opacity duration-500" style={{ opacity: bulb, filter: "drop-shadow(0 0 14px rgba(255,193,69,.9))" }}>💡</span>
+            <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-2xl text-[#ffc145] transition-opacity duration-500" style={{ opacity: happy }}>✦ ✦ ✦</span>
+          </div>
         </div>
       ))}
-      <span className="absolute left-[16%] top-[18%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>x²</span>
-      <span className="absolute right-[16%] top-[22%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>π</span>
-      <span className="absolute left-[20%] top-[38%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>√x</span>
-      <span className="absolute right-[20%] top-[40%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>∫</span>
+      <span className="absolute left-[15%] top-[18%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>x²</span>
+      <span className="absolute right-[15%] top-[22%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>π</span>
+      <span className="absolute left-[19%] top-[38%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>√x</span>
+      <span className="absolute right-[19%] top-[40%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>∫</span>
     </div>
   );
 }

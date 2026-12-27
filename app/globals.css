@@ -353,3 +353,5 @@ body {
 @keyframes pro-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 @media (max-width: 1023px) { .pro-float { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .pro-float { animation: none; } }
+
+@keyframes story-bounce { from { transform: translateY(0); } to { transform: translateY(-9px); } }
