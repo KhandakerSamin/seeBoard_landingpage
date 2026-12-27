@@ -160,6 +160,49 @@ function StudyScene({ paused }: { paused: boolean }) {
   );
 }
 
+function Character({ girl, mood }: { girl?: boolean; mood: number }) {
+  const mouth = mood < 0.15 ? "M-9 14 Q0 7 9 14" : mood < 0.45 ? "M-7 12 Q0 12 7 12" : "M-10 10 Q0 20 10 10";
+  return (
+    <svg viewBox="-60 -90 120 190" className="h-full w-full" fill="none" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
+      {girl ? <path d="M-26 -38 Q-34 22 -20 44 M26 -38 Q34 22 20 44" stroke="#ff7a5c" /> : null}
+      <circle cx="0" cy="-34" r="27" fill="var(--surface)" />
+      {girl ? <path d="M-27 -40 Q0 -72 27 -40 Q12 -52 0 -50 Q-14 -52 -27 -40" fill="#ff7a5c" stroke="none" /> : <path d="M-27 -42 Q0 -68 27 -42 L27 -48 Q0 -62 -27 -48Z" fill="var(--accent)" stroke="none" />}
+      <circle cx="-10" cy="-34" r="2.6" fill="var(--ink)" stroke="none" />
+      <circle cx="10" cy="-34" r="2.6" fill="var(--ink)" stroke="none" />
+      <path d={mouth} transform="translate(0 -34)" />
+      <path d="M0 -7 V52" />
+      <path d={mood > 0.45 ? "M0 8 L-34 -16 M0 8 L34 -16" : "M0 8 L-30 34 M0 8 L30 34"} />
+      <path d="M0 52 L-22 92 M0 52 L22 92" />
+      {girl ? <path d="M-20 30 L20 30 L28 58 L-28 58Z" fill="#ff7a5c" fillOpacity=".35" stroke="none" /> : null}
+    </svg>
+  );
+}
+
+function StoryCharacters({ progress }: { progress: number }) {
+  const mood = progress;
+  const out = Math.min(1, progress / 0.3) * 46;
+  const bulb = progress > 0.13 && progress < 0.6 ? 1 : 0;
+  const happy = progress > 0.5 ? 1 : 0;
+  const tense = progress < 0.16 ? 1 : 0;
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
+      {[{ girl: true, side: "left" as const }, { girl: false, side: "right" as const }].map(({ girl, side }) => (
+        <div key={side} className="absolute bottom-[7dvh] h-[34dvh] w-[15dvh] opacity-80 transition-transform duration-300"
+          style={{ [side]: `calc(2.5vw - ${out}px)`, transform: side === "right" ? "scaleX(-1)" : undefined }}>
+          <Character girl={girl} mood={mood} />
+          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-3xl font-bold text-muted transition-opacity duration-500" style={{ opacity: tense }}>?</span>
+          <span className="absolute -top-10 left-1/2 -translate-x-1/2 text-3xl transition-opacity duration-500" style={{ opacity: bulb }}>💡</span>
+          <span className="absolute -top-8 left-1/2 -translate-x-1/2 text-2xl text-[#ffc145] transition-opacity duration-500" style={{ opacity: happy }}>✦ ✦</span>
+        </div>
+      ))}
+      <span className="absolute left-[16%] top-[18%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>x²</span>
+      <span className="absolute right-[16%] top-[22%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>π</span>
+      <span className="absolute left-[20%] top-[38%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>√x</span>
+      <span className="absolute right-[20%] top-[40%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>∫</span>
+    </div>
+  );
+}
+
 export function Hero() {
   const reduced = useReducedMotion();
   const [lesson, setLesson] = useState<LessonId>("derivative");
@@ -227,13 +270,14 @@ export function Hero() {
   };
 
   return (
-    <section id="top" ref={sectionRef} className="relative" style={{ height: reduced ? undefined : "340dvh" }}>
+    <section id="top" ref={sectionRef} className="relative" style={{ height: reduced ? undefined : "420dvh" }}>
       <div
         ref={stickyRef}
         onPointerMove={onPointerMove}
         className="board-dots sticky top-0 flex h-dvh flex-col overflow-hidden"
       >
         <StudyScene paused={paused || !!reduced} />
+        <StoryCharacters progress={reduced ? 0.8 : progress} />
 
         {/* Heading + search: fades away as the board opens up */}
         <div
