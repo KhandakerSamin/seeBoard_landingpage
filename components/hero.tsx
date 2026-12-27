@@ -160,62 +160,54 @@ function StudyScene({ paused }: { paused: boolean }) {
   );
 }
 
-function Character({ girl, mood }: { girl?: boolean; mood: number }) {
-  const skin = girl ? "#f2c29b" : "#d99a68";
-  const hair = girl ? "#3b2a20" : "#1f2430";
-  const top = girl ? "#ff7a5c" : "#2f6bff";
-  const bottom = girl ? "#7b8cff" : "#22304d";
-  const brow = mood < 0.15 ? "M-16 -8 L-5 -4 M16 -8 L5 -4" : "M-16 -7 Q-10 -10 -5 -7 M16 -7 Q10 -10 5 -7";
-  const mouth = mood < 0.15 ? "M-8 13 Q0 7 8 13" : mood < 0.45 ? "M-6 11 Q0 13 6 11" : "M-10 9 Q0 19 10 9";
-  const armL = mood > 0.45 ? "M-16 34 Q-38 22 -44 2" : mood > 0.15 ? "M-16 34 Q-34 44 -30 62" : "M-16 34 Q-30 30 -24 14";
-  const armR = mood > 0.45 ? "M16 34 Q38 22 44 2" : mood > 0.15 ? "M16 34 Q34 44 30 62" : "M16 34 Q30 30 24 14";
+function Character({ girl, stage }: { girl?: boolean; stage: number }) {
+  const mouth = stage === 0 ? "M-8 13 Q0 7 8 13" : stage === 1 ? "M-6 11 Q0 13 6 11" : "M-10 9 Q0 19 10 9";
+  const brow = stage === 0 ? "M-16 -8 L-5 -4 M16 -8 L5 -4" : "M-16 -7 Q-10 -10 -5 -7 M16 -7 Q10 -10 5 -7";
+  const armL = stage >= 3 ? "M-15 34 Q-36 24 -42 4" : "M-15 34 Q-32 44 -28 62";
+  const armR = stage >= 3 ? "M15 34 Q36 24 42 4" : "M15 34 Q32 44 28 62";
+  const ink = "var(--muted)";
   return (
-    <svg viewBox="-60 -95 120 205" className="h-full w-full drop-shadow-[0_18px_24px_rgba(20,33,61,.18)]" aria-hidden="true">
-      {girl ? <path d="M-28 -52 Q-38 10 -26 48 L-14 48 Q-20 0 -16 -44Z M28 -52 Q38 10 26 48 L14 48 Q20 0 16 -44Z" fill={hair} /> : null}
-      <path d={armL} fill="none" stroke={skin} strokeWidth="11" strokeLinecap="round" />
-      <path d={armR} fill="none" stroke={skin} strokeWidth="11" strokeLinecap="round" />
-      <path d="M-13 78 L-16 104 M13 78 L16 104" stroke={bottom} strokeWidth="15" strokeLinecap="round" />
-      <ellipse cx="-17" cy="108" rx="10" ry="4.5" fill="#14213d" />
-      <ellipse cx="17" cy="108" rx="10" ry="4.5" fill="#14213d" />
-      {girl ? <path d="M-19 26 Q0 18 19 26 L27 80 Q0 88 -27 80Z" fill={top} /> : <path d="M-20 24 Q0 16 20 24 L18 62 L-18 62Z" fill={top} />}
-      {!girl ? <path d="M-18 60 L18 60 L16 84 L-16 84Z" fill={bottom} /> : null}
-      <rect x="-7" y="8" width="14" height="16" rx="6" fill={skin} />
-      <circle cx="0" cy="-18" r="27" fill={skin} />
-      {girl ? <path d="M-28 -24 Q-26 -56 0 -56 Q26 -56 28 -24 Q18 -42 0 -42 Q-18 -42 -28 -24Z" fill={hair} /> : <path d="M-27 -26 Q-24 -54 2 -54 Q27 -52 27 -28 Q14 -42 -4 -40 Q-20 -38 -27 -26Z" fill={hair} />}
-      <g transform="translate(0 -18)" stroke="#14213d" strokeWidth="2.6" fill="none" strokeLinecap="round">
-        <path d={brow} />
-        <path d={mouth} />
-      </g>
-      <circle cx="-10" cy="-18" r="3" fill="#14213d" />
-      <circle cx="10" cy="-18" r="3" fill="#14213d" />
-      <circle cx="-17" cy="-7" r="5" fill="#ff7a5c" opacity=".45" />
-      <circle cx="17" cy="-7" r="5" fill="#ff7a5c" opacity=".45" />
+    <svg viewBox="-60 -95 120 205" className="h-full w-full opacity-70" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {girl ? <path d="M-26 -50 Q-34 8 -24 46 M26 -50 Q34 8 24 46" /> : null}
+      <circle cx="0" cy="-18" r="27" />
+      {girl ? <path d="M-27 -26 Q-24 -54 0 -54 Q24 -54 27 -26 Q14 -42 0 -41 Q-14 -42 -27 -26" /> : <path d="M-27 -28 Q-22 -52 2 -52 Q26 -50 27 -30 Q12 -42 -6 -39 Q-21 -37 -27 -28" />}
+      <g transform="translate(0 -18)"><path d={brow} /><path d={mouth} /></g>
+      <circle cx="-10" cy="-18" r="2.4" fill={ink} stroke="none" />
+      <circle cx="10" cy="-18" r="2.4" fill={ink} stroke="none" />
+      <path d={armL} /><path d={armR} />
+      {girl ? <path d="M-17 24 Q0 17 17 24 L25 78 Q0 85 -25 78Z" /> : <path d="M-18 24 Q0 17 18 24 L16 62 L-16 62Z M-16 62 L16 62 L15 82 L-15 82Z" />}
+      <path d="M-12 80 L-15 104 M12 80 L15 104" />
+      <path d="M-24 106 H-6 M6 106 H24" />
     </svg>
   );
 }
 
+function StageIcon({ stage }: { stage: number }) {
+  const common = "absolute top-[13%] left-1/2 -translate-x-1/2 transition-opacity duration-500";
+  if (stage === 0) return <svg viewBox="0 0 24 24" className={`${common} h-8 w-8 text-muted`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 9a3 3 0 1 1 4.6 2.3c-.9.4-1.6 1-1.6 2.2" /><circle cx="12" cy="18" r="1" fill="currentColor" /></svg>;
+  if (stage === 1) return <svg viewBox="0 0 24 24" className={`${common} h-9 w-9 text-[#ffc145]`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 10px rgba(255,193,69,.85))" }}><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z" /></svg>;
+  if (stage === 3) return <span className={`${common} flex gap-1`}>{[0,1,2].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-6 w-6 text-[#ffc145]" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" /></svg>)}</span>;
+  if (stage === 4) return <span className={`${common} whitespace-nowrap rounded-full border border-[#0e9f6e] px-2.5 py-0.5 text-sm font-bold text-[#0e9f6e]`}>100%</span>;
+  return null;
+}
+
 function StoryCharacters({ progress }: { progress: number }) {
+  const stage = progress < 0.14 ? 0 : progress < 0.34 ? 1 : progress < 0.55 ? 2 : progress < 0.8 ? 3 : 4;
   const out = Math.min(1, progress / 0.3) * 40;
-  const bulb = progress > 0.13 && progress < 0.62 ? 1 : 0;
-  const happy = progress > 0.5 ? 1 : 0;
-  const tense = progress < 0.16 ? 1 : 0;
   return (
     <div className="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
       {(["left", "right"] as const).map((side) => (
-        <div key={side} className="absolute bottom-[5dvh] h-[42dvh] w-[19dvh] transition-all duration-500"
-          style={{ [side]: `calc(1.8vw - ${out}px)` }}>
-          <div className="relative h-full w-full" style={{ animation: happy ? "story-bounce 1.1s ease-in-out infinite alternate" : undefined }}>
-            <Character girl={side === "left"} mood={progress} />
-            <span className="absolute -top-9 left-1/2 -translate-x-1/2 text-4xl font-bold text-muted transition-opacity duration-500" style={{ opacity: tense }}>?</span>
-            <span className="absolute -top-11 left-1/2 -translate-x-1/2 text-4xl transition-opacity duration-500" style={{ opacity: bulb, filter: "drop-shadow(0 0 14px rgba(255,193,69,.9))" }}>💡</span>
-            <span className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-2xl text-[#ffc145] transition-opacity duration-500" style={{ opacity: happy }}>✦ ✦ ✦</span>
+        <div key={side} className="absolute bottom-[5dvh] h-[40dvh] w-[18dvh] transition-all duration-500" style={{ [side]: `calc(1.8vw - ${out}px)` }}>
+          <div className="relative h-full w-full" style={{ animation: stage >= 3 ? "story-bounce 1.1s ease-in-out infinite alternate" : undefined }}>
+            <Character girl={side === "left"} stage={stage} />
+            <StageIcon stage={stage} />
           </div>
         </div>
       ))}
-      <span className="absolute left-[15%] top-[18%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>x²</span>
-      <span className="absolute right-[15%] top-[22%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: tense ? 0.9 : 0.25 }}>π</span>
-      <span className="absolute left-[19%] top-[38%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>√x</span>
-      <span className="absolute right-[19%] top-[40%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: tense ? 0.8 : 0.2 }}>∫</span>
+      <span className="absolute left-[15%] top-[18%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: stage === 0 ? 0.9 : 0.25 }}>x²</span>
+      <span className="absolute right-[15%] top-[22%] text-2xl italic text-muted/70 transition-opacity duration-700" style={{ opacity: stage === 0 ? 0.9 : 0.25 }}>π</span>
+      <span className="absolute left-[19%] top-[38%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: stage === 0 ? 0.8 : 0.2 }}>√x</span>
+      <span className="absolute right-[19%] top-[40%] text-xl italic text-muted/60 transition-opacity duration-700" style={{ opacity: stage === 0 ? 0.8 : 0.2 }}>∫</span>
     </div>
   );
 }
