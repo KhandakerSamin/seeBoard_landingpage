@@ -162,12 +162,12 @@ function StudyScene({ paused }: { paused: boolean }) {
 
 function Character({ girl, stage }: { girl?: boolean; stage: number }) {
   const mouth = stage === 0 ? "M-8 13 Q0 7 8 13" : stage === 1 ? "M-6 11 Q0 13 6 11" : "M-10 9 Q0 19 10 9";
-  const brow = stage === 0 ? "M-16 -8 L-5 -4 M16 -8 L5 -4" : "M-16 -7 Q-10 -10 -5 -7 M16 -7 Q10 -10 5 -7";
+  const brow = stage === 0 ? "M-16 -4 L-5 -9 M16 -4 L5 -9" : "M-16 -7 Q-10 -10 -5 -7 M16 -7 Q10 -10 5 -7";
   const armL = stage >= 3 ? "M-15 34 Q-36 24 -42 4" : "M-15 34 Q-32 44 -28 62";
   const armR = stage >= 3 ? "M15 34 Q36 24 42 4" : "M15 34 Q32 44 28 62";
   const ink = "var(--muted)";
   return (
-    <svg viewBox="-60 -95 120 205" className="h-full w-full opacity-70" fill="none" stroke={ink} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="-60 -95 120 205" className="h-full w-full opacity-70" fill="none" stroke={ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {girl ? <path d="M-26 -50 Q-34 8 -24 46 M26 -50 Q34 8 24 46" /> : null}
       <circle cx="0" cy="-18" r="27" />
       {girl ? <path d="M-27 -26 Q-24 -54 0 -54 Q24 -54 27 -26 Q14 -42 0 -41 Q-14 -42 -27 -26" /> : <path d="M-27 -28 Q-22 -52 2 -52 Q26 -50 27 -30 Q12 -42 -6 -39 Q-21 -37 -27 -28" />}
@@ -183,7 +183,7 @@ function Character({ girl, stage }: { girl?: boolean; stage: number }) {
 }
 
 function StageIcon({ stage }: { stage: number }) {
-  const common = "absolute top-[13%] left-1/2 -translate-x-1/2 transition-opacity duration-500";
+  const common = "absolute top-[11%] left-[62%] rotate-12 transition-opacity duration-500";
   if (stage === 0) return <svg viewBox="0 0 24 24" className={`${common} h-8 w-8 text-muted`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M9 9a3 3 0 1 1 4.6 2.3c-.9.4-1.6 1-1.6 2.2" /><circle cx="12" cy="18" r="1" fill="currentColor" /></svg>;
   if (stage === 1) return <svg viewBox="0 0 24 24" className={`${common} h-9 w-9 text-[#ffc145]`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 10px rgba(255,193,69,.85))" }}><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z" /></svg>;
   if (stage === 3) return <span className={`${common} flex gap-1`}>{[0,1,2].map((i) => <svg key={i} viewBox="0 0 24 24" className="h-6 w-6 text-[#ffc145]" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" /></svg>)}</span>;
