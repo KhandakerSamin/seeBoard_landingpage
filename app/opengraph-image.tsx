@@ -13,10 +13,14 @@ const symbols: [string, number, number, number, string][] = [
   ["θ", 830, 480, 42, "rgba(169,188,221,.4)"],
 ];
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const [playfair, jakarta] = await Promise.all([
+    fetch("https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_pqTbtY.ttf").then((r) => r.arrayBuffer()),
+    fetch("https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_TknNSg.ttf").then((r) => r.arrayBuffer()),
+  ]);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "linear-gradient(150deg,#0a1830 0%,#050c17 60%,#081426 100%)", color: "#EAF1FF", padding: "60px 72px", position: "relative", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "linear-gradient(150deg,#0a1830 0%,#050c17 60%,#081426 100%)", color: "#EAF1FF", padding: "60px 72px", position: "relative", fontFamily: "Jakarta" }}>
         {/* dotted board grid */}
         {Array.from({ length: 12 }).map((_, r) =>
           Array.from({ length: 20 }).map((_, c) => (
@@ -25,8 +29,7 @@ export default function OpengraphImage() {
         )}
         {/* drawn curve + gold tangent, like the board */}
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
-          <path d="M900 580 Q1040 200 1170 110" fill="none" stroke="rgba(234,241,255,.85)" strokeWidth="5" strokeLinecap="round" />
-          <path d="M960 450 L1140 300" fill="none" stroke="#FFC145" strokeWidth="5" strokeLinecap="round" />
+                    <path d="M960 450 L1140 300" fill="none" stroke="#FFC145" strokeWidth="5" strokeLinecap="round" />
           <circle cx="1058" cy="368" r="13" fill="#FFC145" />
           <ellipse cx="1058" cy="368" rx="86" ry="56" fill="none" stroke="#FF7A5C" strokeWidth="4" strokeDasharray="12 10" />
         </svg>
@@ -35,7 +38,7 @@ export default function OpengraphImage() {
         ))}
         <div style={{ display: "flex", alignItems: "center", gap: 20, position: "relative" }}>
           <svg width="84" height="84" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2160D6" /><path d="M15 18Q29.5 62 44 18" fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" /><path d="M25.84 48.36L45.16 24.11" stroke="#FFC145" strokeWidth="4" strokeLinecap="round" /><circle cx="35.5" cy="36.23" r="4.4" fill="#FFC145" stroke="#FFFFFF" strokeWidth="2" /></svg>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}><span style={{ fontSize: 62, fontStyle: "italic", fontFamily: "Georgia, serif" }}>See</span><span style={{ fontSize: 54, fontWeight: 600, letterSpacing: -1 }}>Board</span></div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 7 }}><span style={{ fontSize: 60, fontFamily: "Playfair" }}>See</span><span style={{ fontSize: 52, fontWeight: 600, letterSpacing: -1 }}>Board</span></div>
         </div>
         <div style={{ marginTop: 64, fontSize: 62, fontWeight: 700, lineHeight: 1.08, maxWidth: 780, position: "relative" }}>
           Ask anything. Watch it drawn and explained.
@@ -49,6 +52,12 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        { name: "Playfair", data: playfair, style: "italic" as const, weight: 500 as const },
+        { name: "Jakarta", data: jakarta, style: "normal" as const, weight: 500 as const },
+      ],
+    },
   );
 }
