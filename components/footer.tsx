@@ -236,13 +236,13 @@ export function Footer() {
 
       {/* Existing footer line + links, kept readable below the board */}
       <div className="border-t hairline bg-board">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-8 text-sm text-muted">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-x-6 gap-y-3 px-5 py-8 text-center text-sm text-muted md:flex-row md:flex-wrap md:text-left">
           <span className="flex items-center gap-2 font-semibold text-ink">
             <Image src="/logo.svg" alt="" width={22} height={22} />
             <LogoWordmark className="text-base" />
           </span>
           <span>Ask anything. Watch it drawn and explained.</span>
-          <nav className="ml-auto flex gap-5" aria-label="Footer">
+          <nav className="flex gap-5 md:ml-auto" aria-label="Footer">
             <a href="#top" className="flex min-h-11 items-center hover:text-ink">
               How it works
             </a>
@@ -259,7 +259,7 @@ export function Footer() {
             </a>
           </nav>
         </div>
-        <p className="pb-6 text-center text-xs text-muted">© SeeBoard 2026–2027 · All rights reserved</p>
+        <p className="mx-5 border-t hairline pb-6 pt-5 text-center text-xs text-muted md:mx-auto md:max-w-6xl md:border-0 md:pt-0">© SeeBoard 2026–2027 · All rights reserved</p>
       </div>
     </footer>
   );

@@ -241,7 +241,7 @@ export function Hero() {
           style={{
             opacity: expand < 0.45 ? 1 : Math.max(0, 1 - (expand - 0.45) / 0.3),
             transform: `translateY(${-36 * expand}px)`,
-            paddingTop: `calc((clamp(5.5rem, 12.5dvh, 8rem) + 36px) * ${1 - expand})`,
+            paddingTop: `calc((clamp(5.5rem, 12.5dvh, 8rem) + 36px + var(--hero-extra, 0px)) * ${1 - expand})`,
             pointerEvents: expand > 0.6 ? "none" : "auto",
             maxHeight: `${(1 - expand) * 74}dvh`,
             overflow: "hidden",
@@ -273,8 +273,8 @@ export function Hero() {
                 placeholder="What do you want to understand?"
                 className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-base text-ink outline-none placeholder:text-muted"
               />
-              <button type="submit" aria-label="Ask this question in SeeBoard" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-cta text-white">
-                <span aria-hidden="true">→</span>
+              <button type="submit" aria-label="Ask this question in SeeBoard" className="grid h-11 w-11 flex-none place-items-center rounded-full bg-ink text-board shadow-[0_4px_14px_rgba(0,0,0,.18)]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
               </button>
             </div>
           </form>

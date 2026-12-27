@@ -26,7 +26,7 @@ const PLANS = [
     id: "pro",
     name: "Pro",
     price: "৳399",
-    per: "/month · coming soon",
+    per: "/month",
     lessons: 80,
     accent: "#8b5cf6",
     features: [
@@ -43,7 +43,7 @@ const PLANS = [
     id: "org",
     name: "Organization",
     price: "Custom",
-    per: "· coming soon",
+    per: "",
     lessons: 80,
     accent: "#0e9f6e",
     features: [
@@ -69,7 +69,7 @@ export function Pricing() {
             <article
               key={p.id}
               onClick={() => setPicked(p.id)}
-              className={`board-dots relative cursor-pointer overflow-hidden rounded-2xl border bg-surface p-7 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 ${
+              className={`board-dots relative min-h-[580px] cursor-pointer overflow-hidden rounded-2xl border bg-surface p-7 transition-all duration-500 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] hover:-translate-y-1.5 ${
                 active ? "shadow-[0_28px_64px_rgba(0,0,0,.22)] md:scale-[1.02]" : "hairline opacity-85 hover:opacity-100"
               }`}
               style={{ borderColor: active ? p.accent : undefined, background: `linear-gradient(165deg, color-mix(in srgb, ${p.accent} ${active ? 14 : 6}%, var(--surface)), var(--surface) 65%)` }}
@@ -89,8 +89,8 @@ export function Pricing() {
                   <span className="ml-1.5 text-sm font-normal text-muted">{p.per}</span>
                 </p>
               </div>
-              <p className="mt-5 font-serif text-lg italic text-ink/90">
-                {p.lessons} drawn lessons, every day.
+              <p className="mt-5 text-base font-semibold not-italic text-ink/90">
+                {p.lessons} drawn lessons every day
               </p>
               <ul className="mt-5 space-y-2.5 text-[15px] text-muted">
                 {p.features.map((f) => (

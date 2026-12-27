@@ -98,7 +98,7 @@ export function AskAnyWay() {
             style={{
               flexGrow: active ? 3.4 : 1,
               flexBasis: 0,
-              minHeight: active ? 300 : 84,
+              minHeight: active ? 400 : 80,
               borderColor: active ? "var(--accent)" : "var(--hairline)",
               background: active
                 ? "linear-gradient(155deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), var(--surface) 55%, color-mix(in srgb, #ffc145 12%, var(--surface)))"
@@ -115,7 +115,7 @@ export function AskAnyWay() {
             )}
             {active && (
               <span className="fade-in absolute inset-0 flex flex-col px-6 pb-6 pt-16 md:px-8 md:pb-8">
-                <span className="mx-auto flex w-full max-w-md flex-1 items-center">
+                <span className="mx-auto flex w-full max-w-[300px] flex-1 items-center md:max-w-md">
                   <AskArt id={t.id} />
                 </span>
                 <span className="block text-xl font-semibold">{t.label}</span>

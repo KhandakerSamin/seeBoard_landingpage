@@ -338,3 +338,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .problem-art svg, .problem-card { animation: none; transition: none; }
 }
+
+@media (max-width: 767px) { :root { --hero-extra: 9dvh; } }
+/* Problem art: continuous lively motion, like a looping GIF. */
+.problem-art svg { animation: problem-bob 2.6s ease-in-out infinite alternate; }
+@keyframes problem-bob {
+  0% { transform: translateY(0) rotate(-1.2deg) scale(1); }
+  50% { transform: translateY(-9px) rotate(0.8deg) scale(1.03); }
+  100% { transform: translateY(-3px) rotate(-0.4deg) scale(1.01); }
+}
