@@ -3,7 +3,8 @@ import { TRY_URL } from "@/lib/config";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { AskAnyWay, FinalCurve, LearnYourWay, WakeServer } from "@/components/interactive";
+import { AskAnyWay, LearnYourWay, WakeServer } from "@/components/interactive";
+import { DnaHelix } from "@/components/helix";
 import { Pricing } from "@/components/pricing";
 import { Reveal } from "@/components/reveal";
 import { Faq } from "@/components/faq";
@@ -211,7 +212,7 @@ export default function Home() {
         {/* ------------------------------------------------ Final CTA */}
         <section id="try" className="board-dots border-t hairline">
           <div className="group mx-auto w-full max-w-6xl px-5 py-16 text-center sm:py-20">
-            <div className="transition-transform duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-2 group-hover:rotate-[-0.6deg]"><FinalCurve /></div>
+            <DnaHelix />
             <h2 className="mx-auto mt-4 max-w-2xl text-[clamp(1.8rem,5vw,2.8rem)] font-semibold leading-tight tracking-tight transition-transform duration-700 [transition-timing-function:cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.02]">
               Books explain. Videos move. SeeBoard does both, and it listens.
             </h2>
