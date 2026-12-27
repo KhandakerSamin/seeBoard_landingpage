@@ -261,7 +261,7 @@ export function Hero() {
               e.preventDefault();
               const q = question.trim();
               if (q) navigator.clipboard?.writeText(q).catch(() => {});
-              window.open(LIVE_URL, "_blank", "noopener,noreferrer");
+              window.open(q ? `${LIVE_URL}/?q=${encodeURIComponent(q)}` : LIVE_URL, "_blank", "noopener,noreferrer");
             }}
           >
             <label htmlFor="hero-question" className="sr-only">What do you want to understand?</label>
